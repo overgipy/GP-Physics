@@ -6,6 +6,7 @@
     <title>單極馬達 - 李捷物理實驗室</title>
 <link rel="stylesheet" href="../shared/lab.css">
 <link rel="stylesheet" href="../shared/touch.css">
+<script src="../shared/mobile-text.js"></script>
 <style>
         .mode-btn { flex: 1 1 220px; background: var(--bg-control); color: var(--text-main); border: 2px solid #2c3749; border-radius: 8px; padding: 10px 12px; font-size: .92rem; cursor: pointer; text-align: left; } .control-group.off { display: none; } canvas { display: block; width: 100%; height: auto; touch-action: pan-y; } .legend span::before { content: ""; display: inline-block; width: 14px; height: 4px; margin-right: 6px; vertical-align: middle; border-radius: 2px; background: var(--c); } .meter-value { font-size: 1.25rem; font-weight: bold; font-family: monospace; }
         .fit-text { margin-top: 8px; font-size: .95rem; color: #c3d0e4; line-height: 1.8; }
@@ -145,7 +146,7 @@
         // 力沿 φ 方向：下流電流 × (+r) → −φ。切面在 φ=0 平面（x 向右為 +r，出紙面為 +y = +φ）
         const fphi = -Math.sign(i) * Math.sign(sgnB);              // +1：出紙面
         if (aw) { dot(X(Rw) - 26, Y(0.02), 11, '#ff4d6d', fphi < 0); txt(fphi > 0 ? 'F 出紙面' : 'F 入紙面', X(Rw) - 40, Y(0.02), '#ff4d6d', 13, 'right'); }
-        txt(`銅線處 B_r ${sgnB > 0 ? '向外 →' : '向內 ←'}`, X(Rw) + 12, Y(0.044), '#35d6ff', 13);
+        txt(`${LabNarrow(c) ? 'B' : '銅線處 B_r'} ${sgnB > 0 ? '向外 →' : '向內 ←'}`, X(Rw) + 12, Y(0.044), '#35d6ff', 13);
         // ---------- 俯視 ----------
         const px = 580, py = 215, ps = 5200; c.fillStyle = '#0d121b'; c.fillRect(420, 10, 330, 410); c.strokeStyle = '#26324a'; c.strokeRect(420, 10, 330, 410); txt('俯視（由上往下看）', 585, 28, '#9aa8bd', 13, 'center');
         c.fillStyle = '#6a7384'; c.beginPath(); c.arc(px, py, a * ps, 0, 7); c.fill(); c.fillStyle = S.mag > 0 ? '#ff7a7a' : '#6a9bff'; c.globalAlpha = .45; c.beginPath(); c.arc(px, py, a * ps, 0, 7); c.fill(); c.globalAlpha = 1; txt(S.mag > 0 ? 'N' : 'S', px, py + a * ps + 16, '#c3d0e4', 13, 'center');

@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="../shared/lab-exp.css">
     <link rel="stylesheet" href="../shared/lab-mobile.css">
     <link rel="stylesheet" href="../shared/touch.css">
+    <script src="../shared/mobile-text.js"></script>
     <style>
         .control-group.off { display: none; } .legend span::before { content: ""; display: inline-block; width: 14px; height: 4px; margin-right: 6px; vertical-align: middle; border-radius: 2px; background: var(--c); }
         .fit-text { margin-top: 8px; font-size: .95rem; color: #c3d0e4; line-height: 1.8; }
@@ -164,7 +165,7 @@
     }
     function drawEnergy() {
         const [ke, pe] = energy(), tot = Math.max(1e-9, S.m === 'spring' ? .5 * S.K * S.A * S.A : S.M * S.g * S.L * (1 - Math.cos(S.th0 * Math.PI / 180))), gx = 640, gy = 360, gh = 200;
-        txt(c, '能量', gx + 50, gy - gh - 14, '#c3d0e4', 12, 'center'); c.strokeStyle = '#3a4a66'; c.lineWidth = 1.5; for (const [k, v, col, nm] of [[0, ke, '#4d8dff', '動能'], [1, pe, '#ff9f43', '位能'], [2, ke + pe, '#00e676', '總和']]) { const x = gx + k * 36, h = Math.min(gh, gh * v / tot); c.strokeRect(x, gy - gh, 28, gh); c.fillStyle = col; c.fillRect(x + 1, gy - h, 26, h); txt(c, nm, x + 14, gy + 14, col, 11, 'center'); }
+        txt(c, '能量', gx + 50, gy - gh - 14, '#c3d0e4', 12, 'center'); c.strokeStyle = '#3a4a66'; c.lineWidth = 1.5; for (const [k, v, col, nm] of [[0, ke, '#4d8dff', '動能'], [1, pe, '#ff9f43', '位能'], [2, ke + pe, '#00e676', '總和']]) { const x = gx + k * 36, h = Math.min(gh, gh * v / tot); c.strokeRect(x, gy - gh, 28, gh); c.fillStyle = col; c.fillRect(x + 1, gy - h, 26, h); txt(c, LabNarrow(c) ? nm[0] : nm, x + 14, gy + 14, col, 11, 'center'); }
     }
     function drawScene() { c.clearRect(0, 0, 760, 400); c.fillStyle = '#080a0f'; c.fillRect(0, 0, 760, 400); S.m === 'spring' ? drawSpring() : drawPend(); drawEnergy(); }
     function graphs() {
@@ -173,7 +174,7 @@
         const mk = (cvid, i, title, yl, col, sc, extra) => { const m = rng(i, sc); graph(el(cvid), { title, xl: '時間 t (s)', yl, xmin: t0, xmax: t1, ymin: -m, ymax: m, series: [{ pts: vis.map(p => [p[0], p[i] * sc]), col, label: S.m === 'pend' ? '數值解' : undefined }].concat(extra ? [extra(t0, t1)] : []) }); };
         const sm = S.small && S.m === 'pend' ? (a, b) => { const w = Math.sqrt(S.g / S.L), pts = []; for (let t = a; t <= b; t += (b - a) / 200) pts.push([t, S.th0 * Math.cos(w * t) * (S.b ? 1 : 1)]); return { pts, col: '#ff9f43', dash: [6, 4], w: 2, label: '簡諧近似' }; } : null;
         mk('gX', 1, isS ? '位置 x–t' : '擺角 θ–t', isS ? 'x (m)' : 'θ (°)', '#35d6ff', sx, sm);
-        mk('gV', 2, isS ? '速度 v–t' : '角速度 ω–t', isS ? 'v (m/s)' : 'ω (°/s)', '#4d8dff', sx); mk('gA', 3, isS ? '加速度 a–t' : '角加速度 α–t', isS ? 'a (m/s²)' : 'α (°/s²)', '#ff4d6d', sx);
+        mk('gV', 2, isS ? '速度 v–t' : '角速度 ω–t', isS ? 'v (m/s)' : 'ω (°/s)', '#4d8dff', sx); mk('gA', 3, isS ? '加速度 a–t' : '角加速度 α–t', isS ? 'a (m/s²)' : 'α (°/s²)', '#00e676', sx);
         let em = 1e-9; vis.forEach(p => em = Math.max(em, p[4] + p[5])); graph(el('gE'), { title: '能量 E–t', xl: '時間 t (s)', yl: 'E (J)', xmin: t0, xmax: t1, ymin: 0, ymax: em * 1.15, series: [{ pts: vis.map(p => [p[0], p[4]]), col: '#4d8dff', label: '動能' }, { pts: vis.map(p => [p[0], p[5]]), col: '#ff9f43', label: '位能' }, { pts: vis.map(p => [p[0], p[4] + p[5]]), col: '#00e676', label: '總和', w: 2 }] });
     }
     function dash() {

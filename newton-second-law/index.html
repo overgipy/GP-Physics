@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>牛頓第二定律實驗：滑車與砝碼 - 李捷物理實驗室</title>
     <link rel="stylesheet" href="../shared/touch.css">
+    <script src="../shared/mobile-text.js"></script>
     <style>
         :root {
             --bg-main: #0a0c10;
@@ -477,6 +478,7 @@
     function drawNotes(c) {
         // 左側空白處：即時列出牛頓第二定律的兩個方程式（用目前數值）
         const x0 = 36, y0 = 236;
+        if (LabNotes(c, [[`對滑車：T − f ＝ M·a　→　${ph.T.toFixed(3)} − ${ph.f.toFixed(3)} ＝ ${(ph.T - ph.f).toFixed(3)} N`, '#c3d0e4'], [`對砝碼：mg − T ＝ m·a　→　${ph.W.toFixed(3)} − ${ph.T.toFixed(3)} ＝ ${(ph.W - ph.T).toFixed(3)} N`, '#c3d0e4']])) return;
         c.save();
         c.fillStyle = 'rgba(255,255,255,0.04)'; c.fillRect(x0 - 10, y0 - 22, 410, 120);
         label(c, '對滑車：  T − f ＝ M·a', x0, y0, '#c3d0e4', 16);

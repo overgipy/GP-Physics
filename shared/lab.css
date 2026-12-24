@@ -1,7 +1,11 @@
 /* 李捷物理實驗室 — shared/lab.css
    深色設計系統：顏色變數、卡片、控制面板、模式列、儀表、圖表框、教學段落，
    各單元的載入順序：lab.css →（lab-exp.css）→（lab-mobile.css）→ touch.css → 頁面自己的 <style>
-   （頁面內只放該單元特有、或與共用版不同的樣式）。 */
+   （頁面內只放該單元特有、或與共用版不同的樣式）。
+
+   向量顏色（全站統一，新單元請照用）：
+     速度 v ＝ 藍 #4d8dff　加速度 a ＝ 綠 #00e676　力 F ＝ 紅 #ff4d6d
+     需要區分時：摩擦力 ＝ 橘 #ff9f43、合力 ＝ 黃 #ffe14d；分量用同色系虛線 */
 :root { --bg-main: #0a0c10; --bg-card: #141923; --bg-control: #1d2432; --text-main: #f0f3f8; --text-muted: #9aa8bd; --cyan: #00d4ff; --yellow: #ffcc00; --green: #00e676; --i1: #ffb020; --i2: #ff7ad9; --flux: #35d6ff; --ind: #d28bff; --vel: #4d8dff; --orange: #ff9f43; --red: #ff4d6d; --blue: #4d8dff; --fmag: #ff4d6d; --bfield: #35d6ff; }
 * { box-sizing: border-box; }
 body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif; background: var(--bg-main); color: var(--text-main); margin: 0; padding: 15px; display: flex; flex-direction: column; align-items: center; font-size: 16px; line-height: 1.6; }
@@ -71,3 +75,15 @@ button.btn.orange { background: #ff9f43; color: #2a1500; }
 .chip { background: var(--bg-control); color: var(--text-main); border: 1px solid #3a4558; border-radius: 999px; padding: 7px 14px; font-size: .9rem; cursor: pointer; }
 .chip:hover { border-color: var(--cyan); }
 .chip.on { border-color: var(--cyan); background: #12303a; }
+
+/* 手機：圖盡量用滿螢幕寬度，字才夠大 */
+@media (max-width: 760px) {
+  body { padding: 10px 6px; }
+  .card { padding: 12px 8px; }
+  .canvas-wrap, .graph-box { padding: 0; border-radius: 6px; overflow: hidden; }
+  .card > .card-title, .card > .mode-desc, .card > .fit-text { padding-left: 4px; padding-right: 4px; }
+}
+.preset-btn { color: var(--text-main); background: var(--bg-control); border: 1px solid #3a4558; border-radius: 999px; padding: 7px 14px; font-size: .9rem; cursor: pointer; }
+.lab-notes { margin-top: 8px; padding: 8px 10px; font-size: .95rem; line-height: 1.7; background: #0d121b; border: 1px solid #26324a; border-radius: 8px; }
+input[type=number], input[type=text] { background: var(--bg-control); color: var(--text-main); border: 1px solid #3a4558; border-radius: 6px; padding: 6px 8px; font-size: 1rem; }
+.control-label b { white-space: nowrap; }

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>三力平衡：力桌實驗 - 李捷物理實驗室</title>
     <link rel="stylesheet" href="../shared/touch.css">
+    <script src="../shared/mobile-text.js"></script>
     <style>
         :root {
             --bg-main: #0a0c10; --bg-card: #141923; --bg-control: #1d2432;
@@ -277,11 +278,12 @@
             c.beginPath(); c.moveTo(rx, ry); c.lineTo(p.x, p.y); c.stroke();
             c.fillStyle = '#c3d0e4'; c.beginPath(); c.arc(p.x, p.y, 9, 0, 7); c.fill();
             c.strokeStyle = '#0a0c10'; c.lineWidth = 2; c.stroke();
-            const t = P(f.th, RT + 52);
-            c.fillStyle = 'rgba(0,0,0,.55)'; c.fillRect(t.x - 52, t.y - 22, 104, 44);
-            c.strokeStyle = COLORS[i]; c.lineWidth = 1.5; c.strokeRect(t.x - 52, t.y - 22, 104, 44);
-            text(c, `F${i + 1}  ${f.m} g`, t.x, t.y - 8, COLORS[i], 14, 'center');
-            text(c, `${f.th.toFixed(1)}°  ${mag(f).toFixed(3)} N`, t.x, t.y + 10, '#e3e9f3', 12, 'center', false);
+            const t = P(f.th, RT + 52), big = LabNarrow(c), bw = big ? 118 : 52, bh = big ? 37 : 22;   // 手機：框跟著字放大
+            if (big) { t.x = Math.min(Math.max(t.x, bw + 6), c.canvas.width - bw - 6); t.y = Math.min(Math.max(t.y, bh + 6), c.canvas.height - bh - 6); }
+            c.fillStyle = 'rgba(0,0,0,.7)'; c.fillRect(t.x - bw, t.y - bh, 2 * bw, 2 * bh);
+            c.strokeStyle = COLORS[i]; c.lineWidth = 1.5; c.strokeRect(t.x - bw, t.y - bh, 2 * bw, 2 * bh);
+            text(c, `F${i + 1}  ${f.m} g`, t.x, t.y - (big ? 16 : 8), COLORS[i], 14, 'center');
+            text(c, `${f.th.toFixed(1)}°  ${mag(f).toFixed(3)} N`, t.x, t.y + (big ? 17 : 10), '#e3e9f3', 12, 'center', false);
         });
 
         // F1+F2 合力（虛線）

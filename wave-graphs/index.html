@@ -6,6 +6,7 @@
     <title>波的 y–x 圖與 y–t 圖互換 - 李捷物理實驗室</title>
 <link rel="stylesheet" href="../shared/lab.css">
 <link rel="stylesheet" href="../shared/touch.css">
+<script src="../shared/mobile-text.js"></script>
 <style>
         .mode-btn { flex: 1 1 220px; background: var(--bg-control); color: var(--text-main); border: 2px solid #2c3749; border-radius: 8px; padding: 10px 12px; font-size: .92rem; cursor: pointer; text-align: left; } .control-group.off { display: none; } canvas { display: block; width: 100%; height: auto; touch-action: pan-y; } .legend span::before { content: ""; display: inline-block; width: 14px; height: 4px; margin-right: 6px; vertical-align: middle; border-radius: 2px; background: var(--c); } .meter-value { font-size: 1.25rem; font-weight: bold; font-family: monospace; }
         .fit-text { margin-top: 8px; font-size: .95rem; color: #c3d0e4; line-height: 1.8; }
@@ -199,7 +200,7 @@
     }
     function table() {
         const card = el('tableCard'); card.style.display = (S.mode === 'ex13' || S.mode === 'ex14') ? '' : 'none';
-        if (S.mode === 'ex13') { el('tblTitle').textContent = '兩點反相：Δx = (n + ½)λ → 波速 v = λ/T 的所有可能值（T = 0.4 s）'; let h = '<table style="width:100%;border-collapse:collapse;font-size:.95rem"><tr style="color:#9aa8bd"><th>n</th><th>λ = 1.5 ÷ (n + ½)</th><th>v = λ ÷ 0.4</th><th>選項</th></tr>'; const L = { 12: 'A', 7.5: 'B', 5: 'C', 2.5: 'D', 1.5: 'E' }; for (let n = 0; n <= 5; n++) { const lam = 1.5 / (n + .5), v = lam / 0.4, key = Object.keys(L).find(k => Math.abs(k - v) < 1e-9); h += `<tr style="border-top:1px solid #222b3a;text-align:center"><td>${n}</td><td>${lam.toFixed(3)} cm</td><td style="color:${key ? '#00e676' : '#c3d0e4'}"><b>${v.toFixed(3)} cm/s</b></td><td>${key ? '(' + L[key] + ') ✔' : '—'}</td></tr>`; } h += '</table><div class="fit-text">答案：<b>(B)(D)(E)</b>（波速 7.5、2.5、1.5 cm/s）。</div>'; el('tbl').innerHTML = h; }
+        if (S.mode === 'ex13') { el('tblTitle').textContent = '兩點反相：Δx = (n + ½)λ → 波速 v = λ/T 的所有可能值（T = 0.4 s）'; let h = '<table style="width:100%;border-collapse:collapse;font-size:.95rem"><tr style="color:#9aa8bd"><th>n</th><th>λ = 1.5 ÷ (n + ½)</th><th>v = λ ÷ 0.4</th></tr>'; for (let n = 0; n <= 5; n++) { const lam = 1.5 / (n + .5), v = lam / 0.4; h += `<tr style="border-top:1px solid #222b3a;text-align:center"><td>${n}</td><td>${lam.toFixed(3)} cm</td><td style="color:#00e676"><b>${v.toFixed(3)} cm/s</b></td></tr>`; } h += '</table><div class="fit-text">可能的波速：<b>7.5、2.5、1.5、1.07 … cm/s</b>（n = 0、1、2、3 …），只有這些值能使兩點永遠反相。</div>'; el('tbl').innerHTML = h; }
         else if (S.mode === 'ex14') { el('tblTitle').textContent = '不同 n 的波速與週期（向右傳播）'; let h = '<table style="width:100%;border-collapse:collapse;font-size:.95rem"><tr style="color:#9aa8bd"><th>n</th><th>1 s 內前進 (n + ¼)λ</th><th>v (m/s)</th><th>T = λ/v (s)</th><th>0.4 < T < 0.5？</th></tr>'; for (let n = 0; n <= 5; n++) { const v = (n + .25) * 4, T = 4 / v, ok = T > .4 && T < .5; h += `<tr style="border-top:1px solid #222b3a;text-align:center;color:${ok ? '#00e676' : '#c3d0e4'}"><td>${n}</td><td>${v} m</td><td>${v}</td><td>${T.toFixed(3)}</td><td>${ok ? '✔ 答案' : '✘'}</td></tr>`; } h += '</table><div class="fit-text">答案：<b>v = 9 m/s</b>（n = 2，T = 4/9 s）。若波向左，1 秒前進 (n + ¾)λ，v = 3, 7, 11 … m/s，沒有一個使 T 落在 0.4 ~ 0.5 s，所以題目必須指明方向。</div>'; el('tbl').innerHTML = h; }
     }
     function dash() {
