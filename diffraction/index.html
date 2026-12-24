@@ -3,10 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>水波繞射：高畫質版</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js"></script>
+    <title>水波繞射 - 李捷物理實驗室</title>
+    <script src="../shared/vendor/p5-1.4.0.min.js"></script>
     <link rel="stylesheet" href="../shared/lab.css">
     <link rel="stylesheet" href="../shared/touch.css">
+    <script src="../shared/mobile-text.js"></script>
     <style>
         /* 顏色、字體、導覽與標題來自 shared/lab.css；這裡只放本單元特有的版面 */
         body { padding: 10px; overscroll-behavior: none; }
@@ -59,6 +60,11 @@
         </div>
     </div>
 
+
+    <div class="btn-row" style="margin-bottom:10px; justify-content:center">
+        <button class="btn green" id="btnPlay">⏸ 暫停</button>
+        <button class="btn secondary" id="btnReset">↺ 重設</button>
+    </div>
     <div id="canvas-container"></div>
 
     <div class="analysis-container">
@@ -66,7 +72,20 @@
         <div id="comment" class="comment-text">正在計算...</div>
     </div>
 
+    <div class="card teach" style="width:100%; max-width:600px; margin-top:12px">
+        <div class="card-title">公式與教學提示</div>
+        <details open><summary>核心公式（符號與單位）</summary><ul><li>單狹縫繞射的第一暗紋：<b>w sinθ = λ</b>；w：縫寬（m），λ：波長（m），θ：偏離正前方的角度。</li><li>中央亮帶的半角 θ₁ 滿足 <b>sinθ₁ = λ／w</b>，所以 λ／w 越大，繞射越明顯。w &lt; λ 時沒有暗紋，波會散到整個前方。</li><li>強度分布（遠場）：<b>I = I₀ (sinβ／β)²</b>，β = πw sinθ／λ。</li><li>波速 <b>v = fλ</b>：水深不變時 v 不變，通過狹縫前後 f、λ 都不變。</li></ul>
+            <p class="assume">理想化假設：水深均勻、波速固定；入射波是單一頻率的平面波；不計黏滯與反射。波場以惠更斯原理計算（縫內取間距 λ/4 的點波源相加）；下方強度曲線是遠場近似，靠近狹縫處不會完全一致。滑桿的長度單位是畫面單位，只看 w 與 λ 的比值。</p></details>
+        <details><summary>建議講解順序</summary><ol><li>先把 w 調到最大（150）、λ 調小：波幾乎直線前進，兩側有明顯的陰影區。</li><li>固定 λ，慢慢縮小 w：請學生說出波紋從哪裡開始彎。</li><li>記下 w／λ 接近 1 時的樣子，波紋接近半圓形。</li><li>改成固定 w，只改 λ：讓學生發現重要的是比值 w／λ。</li><li>連結生活：聲波波長約 0.1～10 m，門口寬約 1 m，所以隔著門聽得到；可見光波長約 10⁻⁷ m，所以看不到門後的人。</li></ol></details>
+        <details><summary>可以問學生的問題</summary><ul><li>w 和 λ 同時變成 2 倍，圖形的展開角度會變嗎？（不變，比值相同）</li><li>通過狹縫後，波長有沒有改變？（沒有，介質沒變、頻率也沒變）</li><li>縫寬變窄，中央亮帶變寬還是變窄？（變寬）</li><li>想讓 AM（波長數百公尺）和 FM（約 3 m）繞過大樓，哪一個比較容易？（AM）</li></ul></details>
+        <details><summary>常見迷思</summary><ul><li><b>「縫越大，繞射越明顯」</b>：剛好相反，縫寬相對波長越小越明顯。</li><li><b>「繞射後波長變長」</b>：改變的是傳播方向，不是波長。</li><li><b>「縫比波長大就沒有繞射」</b>：繞射一直都在，只是角度小、不容易看出來。</li><li><b>「光不會繞射」</b>：會，只是可見光波長太短，要很窄的縫才看得到。</li></ul></details>
+    </div>
+
     <script>
+        // 播放控制：依實際時間前進，60 Hz 與 120 Hz 螢幕速度相同
+        let simT = 0, playing = true;
+        document.getElementById('btnPlay').addEventListener('click', e => { playing = !playing; e.target.textContent = playing ? '⏸ 暫停' : '▶ 播放'; });
+        document.getElementById('btnReset').addEventListener('click', () => { simT = 0; document.querySelectorAll('input[type=range]').forEach(r => r.value = r.defaultValue); });
         let wL_s, sW_s;
         let canvasW, canvasH;
         // 預先計算的場：每個像素的複數振幅（相量）。只有波長、縫寬、畫布大小改變時才重算。
@@ -79,7 +98,7 @@
         function setup() {
             // 限制最大寬度，避免電腦版太大運算過慢
             canvasW = min(windowWidth - 20, 600);
-            canvasH = canvasW * 0.7; // 稍微加高比例
+            canvasH = Math.round(canvasW * 0.7);   // 一定要取整數：小數高度會讓下半部的鏡射寫不進陣列（手機上變黑） // 稍微加高比例
             
             let cnv = createCanvas(canvasW, canvasH + 80); // 畫布包含下方強度圖
             cnv.parent('canvas-container');
@@ -96,7 +115,8 @@
             
             let lambda = float(wL_s.value());
             let w = float(sW_s.value());
-            let time = frameCount * 0.2; // 波速
+            if (playing) simT += Math.min(deltaTime, 100) / 1000 * 12;   // 角頻率 12 rad/s（畫面用的慢動作）
+            let time = simT;
             let ratio = w / lambda;
 
             // --- UI 更新 ---
@@ -265,7 +285,7 @@
 
         function windowResized() {
             canvasW = min(windowWidth - 20, 600);
-            canvasH = canvasW * 0.7;
+            canvasH = Math.round(canvasW * 0.7);   // 一定要取整數：小數高度會讓下半部的鏡射寫不進陣列（手機上變黑）
             resizeCanvas(canvasW, canvasH + 80);
         }
     </script>

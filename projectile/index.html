@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="../shared/lab-exp.css">
     <link rel="stylesheet" href="../shared/lab-mobile.css">
     <link rel="stylesheet" href="../shared/touch.css">
+    <script src="../shared/mobile-text.js"></script>
     <style>
         .control-group.off { display: none; } .legend span::before { content: ""; display: inline-block; width: 14px; height: 4px; margin-right: 6px; vertical-align: middle; border-radius: 2px; background: var(--c); }
         .fit-text { margin-top: 8px; font-size: .95rem; color: #c3d0e4; line-height: 1.8; }
@@ -159,22 +160,22 @@
         S.balls.forEach(b => { c.strokeStyle = b.col; c.lineWidth = 2.5; c.beginPath(); b.pts.forEach((p, i) => i ? c.lineTo(X(p[0]) + (S.m === 'cmp' && b.col === '#ff9f43' ? 0 : 0), Y(p[1])) : c.moveTo(X(p[0]), Y(p[1]))); c.stroke();
             if (S.strobe) b.st.forEach(p => { c.fillStyle = b.col + 'aa'; c.beginPath(); c.arc(X(p[1]), Y(p[2]), 4, 0, 7); c.fill(); if (S.m === 'cmp' && b === S.balls[0]) { c.strokeStyle = '#ffffff22'; c.lineWidth = 1; c.beginPath(); c.moveTo(X(0), Y(p[2])); c.lineTo(X(p[1]), Y(p[2])); c.stroke(); } });
             c.fillStyle = b.col; c.strokeStyle = '#fff'; c.lineWidth = 1.5; c.beginPath(); c.arc(X(b.x), Y(b.y), 9, 0, 7); c.fill(); c.stroke();
-            if (S.vec && !b.landed) { const sv = 3; if (Math.abs(b.vx) > .1) arrow(c, X(b.x), Y(b.y), X(b.x) + b.vx * sv, Y(b.y), '#00e676', 3, 9); if (Math.abs(b.vy) > .1) arrow(c, X(b.x), Y(b.y), X(b.x), Y(b.y) - b.vy * sv, '#ff4d6d', 3, 9); arrow(c, X(b.x), Y(b.y), X(b.x) + b.vx * sv, Y(b.y) - b.vy * sv, '#ffcc00', 3, 10); } });
+            if (S.vec && !b.landed) { const sv = 3; if (Math.abs(b.vx) > .1) arrow(c, X(b.x), Y(b.y), X(b.x) + b.vx * sv, Y(b.y), '#8fb8ff', 3, 9, [6, 4]); if (Math.abs(b.vy) > .1) arrow(c, X(b.x), Y(b.y), X(b.x), Y(b.y) - b.vy * sv, '#8fb8ff', 3, 9, [6, 4]); arrow(c, X(b.x), Y(b.y), X(b.x) + b.vx * sv, Y(b.y) - b.vy * sv, '#4d8dff', 4, 11); } });
         if (!S.balls.length) txt(c, S.m === 'free' ? '按「🚀 發射」開始' : '按「🚀 發射」：橘球自由落下、藍球水平射出', 380, 200, '#7b8494', 16, 'center');
         if (S.m === 'cmp') { txt(c, '藍：水平射出　橘：自由落下', 20, 30, '#c3d0e4', 13); }
-        else if (S.balls.length) txt(c, '綠：vₓ　紅：v_y　黃：合速度', 20, 30, '#c3d0e4', 13);
+        else if (S.balls.length) txt(c, '藍色實線：速度 v　淺藍虛線：分量 vₓ、v_y', 20, 30, '#c3d0e4', 13);
     }
     function theory() { const a = S.a * Math.PI / 180, h = S.m === 'free' ? S.h0 : Math.max(S.h0, 5), vx = S.m === 'free' ? S.v0 * Math.cos(a) : S.v0, vy = S.m === 'free' ? S.v0 * Math.sin(a) : 0, T = (vy + Math.sqrt(vy * vy + 2 * S.g * h)) / S.g; return { T, R: vx * T, H: h + (vy > 0 ? vy * vy / (2 * S.g) : 0), vx, vy, h }; }
     function dash() {
         const b = S.balls[0] || mkBall(0, 0, 0, ''), th = theory(), sp = Math.hypot(b.vx, b.vy);
-        el('dash').innerHTML = meter('時間 t', (b.landed ? b.tl : S.t).toFixed(2), 's', '#ffcc00') + meter('水平位置 x', b.x.toFixed(2), 'm', '#35d6ff') + meter('高度 y', b.y.toFixed(2), 'm', '#35d6ff') + meter('vₓ', b.vx.toFixed(2), 'm/s', '#00e676') + meter('v_y', b.vy.toFixed(2), 'm/s', '#ff4d6d') + meter('速率 v', sp.toFixed(2), 'm/s', '#ffcc00');
+        el('dash').innerHTML = meter('時間 t', (b.landed ? b.tl : S.t).toFixed(2), 's', '#ffcc00') + meter('水平位置 x', b.x.toFixed(2), 'm', '#35d6ff') + meter('高度 y', b.y.toFixed(2), 'm', '#35d6ff') + meter('vₓ', b.vx.toFixed(2), 'm/s', '#8fb8ff') + meter('v_y', b.vy.toFixed(2), 'm/s', '#8fb8ff') + meter('速率 v', sp.toFixed(2), 'm/s', '#4d8dff');
         el('status').innerHTML = (S.m === 'free' ? `真空理論：飛行時間 <b>${th.T.toFixed(2)} s</b>，射程 <b>${th.R.toFixed(1)} m</b>，最大高度 <b>${th.H.toFixed(1)} m</b>。` : `兩球鉛直位置相同，理論著地時間 <b>${th.T.toFixed(2)} s</b>；藍球水平射程 ${th.R.toFixed(1)} m。`) + (S.k > 0 ? '（目前有空氣阻力，實際值會較小。）' : '') + (S.done ? ` 實測：T = ${S.balls[0].tl.toFixed(2)} s，R = ${S.balls[0].x.toFixed(1)} m。` : '');
         el('runState').textContent = S.playing ? '飛行中' : S.done ? '已著地' : '待發射';
     }
     function graphs() {
         const bs = S.balls, mx = (i, f) => { let m = 1e-9; bs.forEach(b => b.hist.forEach(p => m = Math.max(m, Math.abs(f(p))))); return m * 1.15; };
         const T = Math.max(.5, theory().T * 1.05), cols = ['#35d6ff', '#ff9f43'], nm = ['藍球', '橘球'];
-        const mk = (id, title, yl, f, lo) => { const m = mx(0, f); graph(el(id), { title, xl: '時間 t (s)', yl, xmin: 0, xmax: T, ymin: lo ? 0 : -m, ymax: m, series: bs.map((b, i) => ({ pts: b.hist.map(p => [p[0], f(p)]), col: cols[i], label: S.m === 'cmp' ? nm[i] : undefined })) }); };
+        const mk = (id, title, yl, f, lo) => { const m0 = mx(0, f), m = m0 < 1e-6 ? 1 : m0; graph(el(id), { title, xl: '時間 t (s)', yl, xmin: 0, xmax: T, ymin: lo ? 0 : -m, ymax: m, series: bs.map((b, i) => ({ pts: b.hist.map(p => [p[0], f(p)]), col: cols[i], label: S.m === 'cmp' ? nm[i] : undefined })) }); };
         mk('gX', '水平位置 x–t', 'x (m)', p => p[1], true); mk('gY', '高度 y–t', 'y (m)', p => p[2], true); mk('gVx', '水平速度 vₓ–t', 'vₓ (m/s)', p => p[3]); mk('gVy', '鉛直速度 v_y–t', 'v_y (m/s)', p => p[4]);
     }
     function table() { el('recBody').innerHTML = S.recs.map((r, i) => `<tr><td>${i + 1}</td><td>${r.v}</td><td>${r.a}°</td><td>${r.h}</td><td>${r.T.toFixed(2)} s</td><td>${r.R.toFixed(1)} m</td><td>${r.H.toFixed(1)} m</td><td>${r.k.toFixed(2)}</td></tr>`).join(''); }

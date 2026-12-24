@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="../shared/lab-exp.css">
     <link rel="stylesheet" href="../shared/lab-mobile.css">
     <link rel="stylesheet" href="../shared/touch.css">
+    <script src="../shared/mobile-text.js"></script>
     <style>
         .control-group.off { display: none; } .legend span::before { content: ""; display: inline-block; width: 14px; height: 4px; margin-right: 6px; vertical-align: middle; border-radius: 2px; background: var(--c); }
         .fit-text { margin-top: 8px; font-size: .95rem; color: #c3d0e4; line-height: 1.8; }
@@ -142,7 +143,8 @@
         const w = vert ? 34 : 86, h = vert ? 86 : 34, x0 = x - w / 2, y0 = y - h / 2, g = S.glow ? Math.min(1, e.P / Math.max(1e-9, pmax)) : 0;
         c.fillStyle = `rgb(${30 + 225 * g},${35 + 110 * g},${48 - 20 * g})`; c.strokeStyle = '#c3d0e4'; c.lineWidth = 3; c.beginPath(); c.roundRect(x0, y0, w, h, 6); c.fill(); c.stroke();
         txt(c, name, x, y - 7, '#fff', 14, 'center'); txt(c, R + ' Ω', x, y + 9, '#ffcc00', 13, 'center');
-        const tx = vert ? x + 26 : x, ty = vert ? y - 16 : y - 66, al = vert ? 'left' : 'center';
+        let tx = vert ? x + 26 : x, ty = vert ? y - 16 : y - 66, al = vert ? 'left' : 'center';
+        if (LabNarrow(c) && al === 'left' && tx > 560) { tx -= 74; al = 'right'; ty -= 14; }   // 手機：右邊放不下，改寫在電阻左側
         txt(c, `I = ${e.I.toFixed(3)} A`, tx, ty, '#00e676', 12, al); txt(c, `V = ${e.V.toFixed(2)} V`, tx, ty + 16, '#35d6ff', 12, al); txt(c, `P = ${e.P.toFixed(2)} W`, tx, ty + 32, '#ff9f43', 12, al);
     }
     function draw(sol) {

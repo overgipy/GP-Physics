@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>高中物理力學向量與力矩分解快訓 App</title>
+  <title>力的分解快訓 - 李捷物理實驗室</title>
   <meta name="description" content="高中物理力學：向量分解與力矩分解快訓，課堂練習、60 秒挑戰與英雄榜">
   <link rel="stylesheet" href="../shared/touch.css">
   <style>
@@ -1634,6 +1634,24 @@ initial-value: 1;
         </div>
       </div>
     </section>
+
+
+    <style>
+        .teach { order: 99; background: #141923; border: 1px solid #252e3d; border-radius: 12px; padding: 16px; line-height: 1.7; color: #f0f3f8; }
+        .teach .card-title { font-weight: bold; color: #ffcc00; padding-bottom: 6px; margin-bottom: 10px; border-bottom: 1px solid #2a3344; }
+        .teach details { background: #111622; border: 1px solid #1f2736; border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; }
+        .teach summary { cursor: pointer; font-weight: bold; color: #00d4ff; }
+        .teach ul { list-style: disc; margin: 8px 0 2px; padding-left: 22px; } .teach ol { list-style: decimal; margin: 8px 0 2px; padding-left: 22px; }
+        .teach .assume { font-size: .92rem; color: #9aa8bd; margin: 10px 0 0; }
+    </style>
+    <div class="card teach" style="margin-top:20px">
+        <div class="card-title">公式與教學提示</div>
+        <details open><summary>核心公式（符號與單位）</summary><ul><li>把力 F（N）沿兩個互相垂直的方向分解：<b>與 θ 相鄰（夾住 θ）的分力是 F cosθ，對面的分力是 F sinθ</b>。</li><li>斜面上（θ 為斜面與水平的夾角）：重力沿斜面的分力 <b>mg sinθ</b>、垂直斜面的分力 <b>mg cosθ</b>。</li><li>力矩：<b>τ = r F sinφ</b>（N·m）；r：轉軸到施力點的距離（m），φ：r 與 F 的夾角。也等於 r⊥F 或 rF⊥。</li></ul>
+            <p class="assume">理想化假設：物體視為剛體或質點，力畫在實際作用點上；繩子、輕桿的質量不計。</p></details>
+        <details><summary>建議講解順序</summary><ol><li>先用課堂練習模式，不計時。每題請學生先指出「θ 被哪兩條線夾住」。</li><li>按「切換 θ 標示位置」：同一個力，θ 換邊，sin 與 cos 就對調。</li><li>再按「左右鏡像對調」，確認學生不是靠背圖形。</li><li>做力矩題：先畫出轉軸到力的作用線的垂直距離。</li><li>最後用 60 秒極限挑戰檢查熟練度，看答錯的題型再回頭練。</li></ol></details>
+        <details><summary>可以問學生的問題</summary><ul><li>θ 趨近 0° 時，哪一個分力應該趨近 0？（用極限檢查 sin／cos 有沒有選錯）</li><li>斜面角度變大，正向力變大還是變小？（變小，mg cosθ）</li><li>同樣大小的力，怎麼施力才能得到最大的力矩？（與 r 垂直）</li><li>分力可以大於原來的力嗎？（分解到互相垂直的方向時不會）</li></ul></details>
+        <details><summary>常見迷思</summary><ul><li><b>「水平分力一定是 cos、鉛直分力一定是 sin」</b>：要看 θ 標在哪裡，不是看方向。</li><li><b>「分力是另外多出來的力」</b>：分力取代原來的力，受力圖上不能同時計算。</li><li><b>「力臂就是轉軸到施力點的距離」</b>：力臂是轉軸到力的<b>作用線</b>的垂直距離。</li></ul></details>
+    </div>
 
   </main>
 

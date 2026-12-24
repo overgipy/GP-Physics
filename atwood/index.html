@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="../shared/lab-exp.css">
     <link rel="stylesheet" href="../shared/lab-mobile.css">
     <link rel="stylesheet" href="../shared/touch.css">
+    <script src="../shared/mobile-text.js"></script>
     <style>
         [hidden] { display: none !important; }
         .fit-text { margin-top: 8px; font-size: .95rem; color: #c3d0e4; line-height: 1.8; }
@@ -77,11 +78,11 @@
             const y1 = y0 - x * sc, y2 = y0 + x * sc; c.strokeStyle = '#c3d0e4';
             c.beginPath(); c.moveTo(px - R, py); c.lineTo(px - R, y1); c.moveTo(px + R, py); c.lineTo(px + R, y2); c.stroke();
             const s1 = box(px - R, y1, m1(), '#00d4ff', 'm₁'), s2 = box(px + R, y2, m2(), '#ff9f43', 'm₂'), k = 6;
-            arrow(c, px - R - 50, y1 + s1 / 2, px - R - 50, y1 + s1 / 2 + m1() * g() * k, '#ffcc00', 3); txt(c, 'm₁g', px - R - 62, y1 + s1 / 2 + 20, '#ffcc00', 17, 'right');
-            arrow(c, px - R - 26, y1, px - R - 26, y1 - ten() * k, '#00e676', 3); txt(c, 'T', px - R - 36, y1 - 20, '#00e676', 17, 'right');
-            arrow(c, px + R + 50, y2 + s2 / 2, px + R + 50, y2 + s2 / 2 + m2() * g() * k, '#ffcc00', 3); txt(c, 'm₂g', px + R + 62, y2 + s2 / 2 + 20, '#ffcc00', 17);
-            arrow(c, px + R + 26, y2, px + R + 26, y2 - ten() * k, '#00e676', 3); txt(c, 'T', px + R + 36, y2 - 20, '#00e676', 17);
-            if (Math.abs(a) > 1e-6) { arrow(c, 620, 200, 620, 200 + Math.sign(a) * 50, '#ff6b81', 4); txt(c, 'a（m₂）', 632, 205, '#ff6b81', 17); arrow(c, 140, 200, 140, 200 - Math.sign(a) * 50, '#ff6b81', 4); txt(c, 'a（m₁）', 128, 205, '#ff6b81', 17, 'right'); }
+            arrow(c, px - R - 50, y1 + s1 / 2, px - R - 50, y1 + s1 / 2 + m1() * g() * k, '#ff4d6d', 3); txt(c, 'm₁g', px - R - 62, y1 + s1 / 2 + 20, '#ff4d6d', 17, 'right');
+            arrow(c, px - R - 26, y1, px - R - 26, y1 - ten() * k, '#ff4d6d', 3); txt(c, 'T', px - R - 36, y1 - 20, '#ff4d6d', 17, 'right');
+            arrow(c, px + R + 50, y2 + s2 / 2, px + R + 50, y2 + s2 / 2 + m2() * g() * k, '#ff4d6d', 3); txt(c, 'm₂g', px + R + 62, y2 + s2 / 2 + 20, '#ff4d6d', 17);
+            arrow(c, px + R + 26, y2, px + R + 26, y2 - ten() * k, '#ff4d6d', 3); txt(c, 'T', px + R + 36, y2 - 20, '#ff4d6d', 17);
+            if (Math.abs(a) > 1e-6) { arrow(c, 620, 200, 620, 200 + Math.sign(a) * 50, '#00e676', 4); txt(c, 'a（m₂）', 632, 205, '#00e676', 17); arrow(c, 140, 200, 140, 200 - Math.sign(a) * 50, '#00e676', 4); txt(c, 'a（m₁）', 128, 205, '#00e676', 17, 'right'); }
         } else {
             const ty = 150, ex = 560, R = 24, x0 = 170;
             c.fillStyle = '#1a2130'; c.fillRect(40, ty, ex - 40, 16); c.fillRect(ex - 30, ty + 16, 14, 220);
@@ -89,25 +90,25 @@
             const s1 = 30 + 22 * Math.sqrt(m1()), cx = x0 + x * sc; box(cx, ty - s1, m1(), '#00d4ff', 'm₁');
             const yy = 215 + x * sc; c.beginPath(); c.moveTo(cx + s1 / 2, ty - s1 / 2 > ty - 2 * R + 4 ? ty - 2 * R + 4 : ty - 2 * R + 4); c.lineTo(ex + 8, ty - 2 * R + 4); c.moveTo(ex + 8 + R, ty - R + 4); c.lineTo(ex + 8 + R, yy); c.stroke();
             const s2 = box(ex + 8 + R, yy, m2(), '#ff9f43', 'm₂'), k = 6;
-            arrow(c, cx + s1 / 2, ty - 2 * R + 4, cx + s1 / 2 + ten() * k, ty - 2 * R + 4, '#00e676', 3); txt(c, 'T', cx + s1 / 2 + 8, ty - 2 * R - 8, '#00e676', 17);
+            arrow(c, cx + s1 / 2, ty - 2 * R + 4, cx + s1 / 2 + ten() * k, ty - 2 * R + 4, '#ff4d6d', 3); txt(c, 'T', cx + s1 / 2 + 8, ty - 2 * R - 8, '#ff4d6d', 17);
             const f = a > 0 ? mu() * m1() * g() : Math.min(m2() * g(), mu() * m1() * g());
-            if (f > 1e-6) { arrow(c, cx - s1 / 2, ty - 6, cx - s1 / 2 - f * k, ty - 6, '#ff6b81', 3); txt(c, a > 0 ? '動摩擦力' : '靜摩擦力', cx - s1 / 2 - 6, ty + 36, '#ff6b81', 17, 'right'); }
-            arrow(c, ex + 70 + R, yy + s2 / 2, ex + 70 + R, yy + s2 / 2 + m2() * g() * k, '#ffcc00', 3); txt(c, 'm₂g', ex + 80 + R, yy + s2 / 2 + 20, '#ffcc00', 17);
-            arrow(c, ex + 34 + R, yy, ex + 34 + R, yy - ten() * k, '#00e676', 3); txt(c, 'T', ex + 42 + R, yy - 18, '#00e676', 17);
+            if (f > 1e-6) { arrow(c, cx - s1 / 2, ty - 6, cx - s1 / 2 - f * k, ty - 6, '#ff9f43', 3); txt(c, a > 0 ? '動摩擦力' : '靜摩擦力', cx - s1 / 2 - 6, ty + 36, '#ff9f43', 17, 'right'); }
+            arrow(c, ex + 70 + R, yy + s2 / 2, ex + 70 + R, yy + s2 / 2 + m2() * g() * k, '#ff4d6d', 3); txt(c, 'm₂g', ex + 80 + R, yy + s2 / 2 + 20, '#ff4d6d', 17);
+            arrow(c, ex + 34 + R, yy, ex + 34 + R, yy - ten() * k, '#ff4d6d', 3); txt(c, 'T', ex + 42 + R, yy - 18, '#ff4d6d', 17);
             if (a === 0) txt(c, '拉不動：靜摩擦力 = m₂g', 300, 60, '#ffcc00', 20, 'center');
         }
         txt(c, `t = ${t.toFixed(2)} s　v = ${Math.abs(v).toFixed(2)} m/s　已移動 ${Math.abs(x).toFixed(2)} m`, 20, 388, '#c3d0e4', 18);
     }
     function panels() {
         const a = acc(), T = ten(), te = tEnd(), t = Math.min(S.t, te);
-        el('dash').innerHTML = [meter('加速度 a', mask(Math.abs(a).toFixed(3)), 'm/s²', '#ff6b81'), meter('繩張力 T', mask(T.toFixed(3)), 'N', '#00e676'),
+        el('dash').innerHTML = [meter('加速度 a', mask(Math.abs(a).toFixed(3)), 'm/s²', '#00e676'), meter('繩張力 T', mask(T.toFixed(3)), 'N', '#ff4d6d'),
             meter('m₁ 重量 m₁g', mask((m1() * g()).toFixed(2)), 'N', '#00d4ff'), meter('m₂ 重量 m₂g', mask((m2() * g()).toFixed(2)), 'N', '#ff9f43'),
-            meter('移動 h 所需時間', isFinite(te) ? te.toFixed(3) : '∞', 's', '#ffcc00'), meter('目前速度 v', Math.abs(a * t).toFixed(3), 'm/s')].join('');
+            meter('移動 h 所需時間', isFinite(te) ? te.toFixed(3) : '∞', 's', '#ffcc00'), meter('目前速度 v', Math.abs(a * t).toFixed(3), 'm/s', '#4d8dff')].join('');
         el('status').innerHTML = S.mode === 'atw' ? (Math.abs(a) < 1e-9 ? '兩邊一樣重：合力為零，維持靜止（或等速）。' : `<b>${a > 0 ? 'm₂ 下降、m₁ 上升' : 'm₁ 下降、m₂ 上升'}</b>；張力介於兩物重量之間。`)
             : (a === 0 ? 'm₂g 不超過最大靜摩擦力 μm₁g，系統靜止。' : '滑車向右加速；懸掛物加速下降，所以 T &lt; m₂g。');
         const te2 = isFinite(te) ? te : 2, a2 = Math.abs(a), P = n => Array.from({ length: 41 }, (_, i) => { const tt = te2 * i / 40; return [tt, n ? 0.5 * a2 * tt * tt : a2 * tt]; });
-        graph(el('g1'), { xmin: 0, xmax: te2, ymin: 0, ymax: Math.max(a2 * te2, 0.5) * 1.1, title: 'v–t 圖（斜率 = a）', xl: 't (s)', yl: 'v (m/s)', series: [{ pts: P(0), col: '#00d4ff', w: 2.5 }], dots: [{ x: t, y: a2 * t }] });
-        graph(el('g2'), { xmin: 0, xmax: te2, ymin: 0, ymax: hh() * 1.1, title: 'x–t 圖（拋物線）', xl: 't (s)', yl: 'x (m)', series: [{ pts: P(1), col: '#00e676', w: 2.5 }], dots: [{ x: t, y: 0.5 * a2 * t * t }] });
+        graph(el('g1'), { xmin: 0, xmax: te2, ymin: 0, ymax: Math.max(a2 * te2, 0.5) * 1.1, title: 'v–t 圖（斜率 = a）', xl: 't (s)', yl: 'v (m/s)', series: [{ pts: P(0), col: '#4d8dff', w: 2.5 }], dots: [{ x: t, y: a2 * t }] });
+        graph(el('g2'), { xmin: 0, xmax: te2, ymin: 0, ymax: hh() * 1.1, title: 'x–t 圖（拋物線）', xl: 't (s)', yl: 'x (m)', series: [{ pts: P(1), col: '#c3d0e4', w: 2.5 }], dots: [{ x: t, y: 0.5 * a2 * t * t }] });
     }
     function renderExp() {
         rows('recBody', S.recs.map((r, i) => [i + 1, r.m1.toFixed(2), r.m2.toFixed(2), r.x.toFixed(3), r.t.toFixed(3), r.a.toFixed(3)]));

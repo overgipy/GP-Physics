@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="../shared/lab-exp.css">
     <link rel="stylesheet" href="../shared/lab-mobile.css">
     <link rel="stylesheet" href="../shared/touch.css">
+    <script src="../shared/mobile-text.js"></script>
     <style>
         [hidden] { display: none !important; }
         .fit-text { margin-top: 8px; font-size: .95rem; color: #c3d0e4; line-height: 1.8; }
@@ -79,20 +80,20 @@
         c.strokeStyle = '#00d4ff'; c.lineWidth = 2; c.beginPath(); S.trail.forEach((p, i) => i ? c.lineTo(X(p[0]), Y(p[1])) : c.moveTo(X(p[0]), Y(p[1]))); c.stroke();
         c.fillStyle = '#ffcc00'; c.beginPath(); c.arc(X(0), Y(0), 11, 0, 7); c.fill(); txt(c, S.hid ? '未知恆星' : '恆星', X(0), Y(0) + 32, '#ffcc00', 17, 'center');
         const px = X(S.s.x), py = Y(S.s.y), v = Math.hypot(S.s.vx, S.s.vy), r = Math.hypot(S.s.x, S.s.y), vs = 34 / o.vc;
-        arrow(c, px, py, px + S.s.vx * vs, py - S.s.vy * vs, '#00e676', 3); arrow(c, px, py, px - S.s.x / r * Math.min(60, 26 * (r0() / r) ** 2), py + S.s.y / r * Math.min(60, 26 * (r0() / r) ** 2), '#ff6b81', 3);
+        arrow(c, px, py, px + S.s.vx * vs, py - S.s.vy * vs, '#4d8dff', 3); arrow(c, px, py, px - S.s.x / r * Math.min(60, 26 * (r0() / r) ** 2), py + S.s.y / r * Math.min(60, 26 * (r0() / r) ** 2), '#ff4d6d', 3);
         c.fillStyle = '#00d4ff'; c.beginPath(); c.arc(px, py, 7, 0, 7); c.fill();
-        txt(c, '綠：速度　紅：引力', 14, 26, '#9aa8bd', 17); txt(c, `t = ${S.t.toFixed(2)} 年`, 14, 386, '#c3d0e4', 18);
+        txt(c, '藍：速度　紅：引力', 14, 26, '#9aa8bd', 17); txt(c, `t = ${S.t.toFixed(2)} 年`, 14, 386, '#c3d0e4', 18);
         if (S.dead) txt(c, '撞上恆星了', 380, 60, '#ff6b81', 24, 'center');
     }
     const kind = o => Math.abs(kk() - 1) < 0.005 ? '圓' : o.bound ? '橢圓' : Math.abs(kk() * kk() - 2) < 0.01 ? '拋物線' : '雙曲線';
     function panels() {
         const o = O(), r = Math.hypot(S.s.x, S.s.y), v = Math.hypot(S.s.vx, S.s.vy), q = x => S.hid ? '？' : x, AUy = 4.74;
         el('dash').innerHTML = [meter('軌道型態', kind(o), '', '#ffcc00'), meter('半長軸 a', o.bound ? o.a.toFixed(3) : '—', 'AU', '#00d4ff'), meter('離心率 e', o.e.toFixed(3), ''), meter('週期 T', o.bound ? q(o.T.toFixed(3)) : '∞', '年', '#00e676'),
-            meter('距離 r', r.toFixed(3), 'AU'), meter('速率 v', q((v * AUy).toFixed(2)), 'km/s', '#00e676'), meter('面積速率 ½rv sinφ', q(((S.s.x * S.s.vy - S.s.y * S.s.vx) / 2).toFixed(4)), 'AU²/年', '#ff9f43'), meter('力學能 E／m', q((v * v / 2 - o.GM / r).toFixed(2)), 'AU²/年²', '#ff6b81')].join('');
+            meter('距離 r', r.toFixed(3), 'AU'), meter('速率 v', q((v * AUy).toFixed(2)), 'km/s', '#4d8dff'), meter('面積速率 ½rv sinφ', q(((S.s.x * S.s.vy - S.s.y * S.s.vx) / 2).toFixed(4)), 'AU²/年', '#ff9f43'), meter('力學能 E／m', q((v * v / 2 - o.GM / r).toFixed(2)), 'AU²/年²', '#ff6b81')].join('');
         el('status').innerHTML = o.bound ? (Math.abs(kk() - 1) < 0.005 ? '速率剛好等於圓軌道速率：<b>等速率圓周運動</b>。' : kk() > 1 ? '發射點是<b>近日點</b>（這裡最快）；力學能為負，被恆星束縛。' : '發射點是<b>遠日點</b>（這裡最慢），軌道往內縮。') : '力學能 ≥ 0：<b>不會回來</b>。離恆星越遠越慢，但不會停下來。';
         const h = S.hist, t0 = h[0][0], t1 = Math.max(h[h.length - 1][0], t0 + (o.bound ? o.T : 1));
         graph(el('g1'), { xmin: t0, xmax: t1, ymin: 0, ymax: Math.max(...h.map(p => p[1])) * 1.15, title: 'r–t 圖', xl: 't (年)', yl: 'r (AU)', series: [{ pts: h.map(p => [p[0], p[1]]), col: '#00d4ff', w: 2.5 }] });
-        graph(el('g2'), { xmin: t0, xmax: t1, ymin: 0, ymax: Math.max(...h.map(p => p[2])) * AUy * 1.15, title: 'v–t 圖', xl: 't (年)', yl: 'v (km/s)', series: [{ pts: h.map(p => [p[0], p[2] * AUy]), col: '#00e676', w: 2.5 }] });
+        graph(el('g2'), { xmin: t0, xmax: t1, ymin: 0, ymax: Math.max(...h.map(p => p[2])) * AUy * 1.15, title: 'v–t 圖', xl: 't (年)', yl: 'v (km/s)', series: [{ pts: h.map(p => [p[0], p[2] * AUy]), col: '#4d8dff', w: 2.5 }] });
     }
     function renderExp() {
         rows('recBody', S.recs.map((r, i) => [i + 1, r.a.toFixed(3), r.T.toFixed(3), (r.a ** 3).toFixed(3), (r.T ** 2).toFixed(3), (r.T ** 2 / r.a ** 3).toFixed(3)]));

@@ -6,6 +6,7 @@
     <title>電磁感應：磁棒與線圈 - 李捷物理實驗室</title>
     <link rel="stylesheet" href="../shared/lab.css">
     <link rel="stylesheet" href="../shared/touch.css">
+    <script src="../shared/mobile-text.js"></script>
     <style>
         :root {
             /* 磁通量＝青、感應電動勢／電流＝橘黃、速度＝藍、磁力＝紅、感應磁場＝紫 */ --emf: #ffb020; --force: #ff4d6d;
@@ -136,7 +137,7 @@
                 <li><b>「磁場越強，感應電流越大」</b>：看的是磁通量的<b>變化率</b>，磁場再強，不變化就沒有電流。</li>
                 <li><b>「感應磁場與原磁場方向相反」</b>：只有磁通量<b>增加</b>時才相反；磁通量<b>減少</b>時，感應磁場與原磁場<b>同向</b>。（磁棒靠近時相斥、遠離時相吸）</li>
                 <li><b>「感應磁場能抵消原磁場」</b>：只是阻礙變化、不是阻止，所以磁棒仍會移動。</li>
-                <li>電磁感應的磁力很弱：本實驗數值為 mN 量級，磁棒仍可輕易穿過（講義範例 9）。</li>
+                <li>電磁感應的磁力很弱：本實驗數值為 mN 量級，磁棒仍可輕易穿過。</li>
             </ul>
         </details>
     </div>
@@ -210,7 +211,7 @@
         }
         // 三步判斷與「從磁棒側看線圈」正視圖
         const ix = 110, iy = 345, ir = 36; c.fillStyle = '#0d121b'; c.strokeStyle = '#26324a'; c.lineWidth = 1.5; c.fillRect(10, 292, 740, 100); c.strokeRect(10, 292, 740, 100);
-        txt(c, '正視圖（從磁棒的左側往右看線圈）', 24, 306, '#9aa8bd', 12);
+        txt(c, LabNarrow(c) ? '正視圖（從左側看）' : '正視圖（從磁棒的左側往右看線圈）', 24, 306, '#9aa8bd', 12);
         c.strokeStyle = active ? '#ffb020' : '#5a4a2a'; c.lineWidth = 6; c.beginPath(); c.arc(ix, iy + 6, ir, 0, 7); c.stroke();
         if (active) {
             const cw = Bdir > 0, a0 = -Math.PI / 2 + (cw ? 0.35 : -0.35), a1 = a0 + (cw ? 4.2 : -4.2);
@@ -220,7 +221,7 @@
         } else txt(c, '無感應電流', ix + 52, iy + 6, '#6a7a92', 14);
         const dp0 = dPhidt(), inc0 = dp0 * Phi() > 0, mv = Math.abs(S.vz) > 0.01;
         const l1 = mv ? `① 通過線圈向${Phi() >= 0 ? '右' : '左'}的磁通量 ${inc0 ? '增加' : '減少'}` : '① 磁棒靜止：磁通量沒有變化', l2 = mv ? `② 感應磁場 B′ 與原磁場${inc0 ? '反向' : '同向'}（阻礙變化）→ 指向${Bdir > 0 ? '右' : '左'}` : '② 沒有變化 → 沒有感應磁場', l3 = mv && active ? `③ 右手螺旋定則 → 從左側看，電流為${Bdir > 0 ? '順時針' : '逆時針'}；線圈左端為 ${Bdir > 0 ? 'S' : 'N'} 極` : '③ 沒有感應電流';
-        txt(c, l1, 300, 318, '#35d6ff', 15); txt(c, l2, 300, 343, '#d28bff', 15); txt(c, l3, 300, 368, '#ffb020', 15);
+        if (!LabNotes(c, [[l1, '#35d6ff'], [l2, '#d28bff'], [l3, '#ffb020']])) { txt(c, l1, 300, 318, '#35d6ff', 15); txt(c, l2, 300, 343, '#d28bff', 15); txt(c, l3, 300, 368, '#ffb020', 15); }
         // 速度與磁力箭頭（磁棒上方／下方）
         if (Math.abs(S.vz) > 0.02) { arrow(c, mx, CY - 78, mx + Math.sign(S.vz) * Math.min(120, 40 + Math.abs(S.vz) * 120), CY - 78, '#4d8dff', 5, 14); txt(c, `v = ${Math.abs(S.vz).toFixed(2)} m/s`, mx, CY - 98, '#4d8dff', 14, 'center'); }
         const F = force(); if (Math.abs(F) > 2e-6) { const fl = Math.min(110, 20 + Math.abs(F) * 4e4); arrow(c, mx, CY + 76, mx + Math.sign(F) * fl, CY + 76, '#ff4d6d', 5, 14); txt(c, `F = ${(Math.abs(F) * 1000).toFixed(2)} mN（${Math.sign(F) !== Math.sign(S.vz) ? '阻礙運動' : ''}）`, mx, CY + 98, '#ff4d6d', 14, 'center'); }

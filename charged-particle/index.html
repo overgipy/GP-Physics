@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="../shared/lab.css">
     <link rel="stylesheet" href="../shared/lab-exp.css">
     <link rel="stylesheet" href="../shared/touch.css">
+    <script src="../shared/mobile-text.js"></script>
     <style>
         :root { --felec: #ff9f43; --grav: #9aa8bd; } .control-group.off { display: none; } .legend span::before { content: ""; display: inline-block; width: 14px; height: 4px; margin-right: 6px; vertical-align: middle; border-radius: 2px; background: var(--c); } .meter-value { font-size: 1.25rem; font-weight: bold; font-family: monospace; }
         .fit-text { margin-top: 8px; font-size: .95rem; color: #c3d0e4; line-height: 1.8; }
@@ -24,7 +25,7 @@
         <div class="mode-bar">
             <button class="mode-btn active" data-mode="circ"><b>① 圓周運動</b>垂直磁場射入：r、T 與 v 的關係</button>
             <button class="mode-btn" data-mode="helix"><b>② 螺旋運動</b>速度與磁場有夾角；可加平行電場（106 指考）</button>
-            <button class="mode-btn" data-mode="field"><b>③ 電場＋磁場</b>速度選擇器、擺線、油滴（範例 5）</button>
+            <button class="mode-btn" data-mode="field"><b>③ 電場＋磁場</b>速度選擇器、擺線、油滴</button>
             <button class="mode-btn" data-mode="mass"><b>④ 荷質比實驗</b>加速電壓 V、半圓軌跡，由 r²–V 求 q/m</button>
         </div>
         <div class="mode-desc" id="modeDesc"></div>
@@ -38,7 +39,7 @@
             <div class="control-group" id="grpBd"><div class="control-label"><span>磁場方向</span></div><select id="selBd"><option value="1">出紙面 ⊙</option><option value="-1">入紙面 ⊗</option></select></div>
             <div class="control-group" id="grpEz"><div class="control-label"><span>平行電場 E∥（沿 +z 為正）</span><b style="color:var(--felec)"><span id="lblEz">0.0</span> V/m</b></div><input type="range" id="slEz" min="-4" max="4" step="0.5" value="0"><div class="sub-note">E∥B：只改變沿 B 方向的運動</div></div>
             <div class="control-group" id="grpE"><div class="control-label"><span>電場 E（向上為正）</span><b style="color:var(--felec)"><span id="lblE">4.0</span> V/m</b></div><input type="range" id="slE" min="-8" max="8" step="0.5" value="4"></div>
-            <div class="control-group" id="grpG"><div class="control-label"><span>重力加速度 g</span><b style="color:var(--grav)"><span id="lblG">0.0</span> m/s²</b></div><input type="range" id="slG" min="0" max="10" step="0.5" value="0"><div class="sub-note">設為 0 表示忽略重力；範例 5（油滴）可設 9.8</div></div>
+            <div class="control-group" id="grpG"><div class="control-label"><span>重力加速度 g</span><b style="color:var(--grav)"><span id="lblG">0.0</span> m/s²</b></div><input type="range" id="slG" min="0" max="10" step="0.5" value="0"><div class="sub-note">設為 0 表示忽略重力；做油滴平衡時可設 9.8</div></div>
             <div class="control-group" id="grpSp"><div class="control-label"><span>粒子種類</span></div><select id="selSp"><option value="e">電子</option><option value="p">質子</option><option value="a">α 粒子</option><option value="d">氘核</option></select><div class="sub-note" id="spNote"></div></div>
             <div class="control-group" id="grpVa"><div class="control-label"><span>加速電壓 V</span><b style="color:#ffe14d"><span id="lblVa">400</span> V</b></div><input type="range" id="slVa" min="100" max="1000" step="50" value="400"></div>
             <div class="control-group" id="grpBm"><div class="control-label"><span>磁場 B（入紙面）</span><b style="color:var(--bfield)"><span id="lblBm">4</span> mT</b></div><input type="range" id="slBm" min="1" max="250" step="1" value="4"></div>
@@ -97,9 +98,9 @@
             <ol>
                 <li>模式①：先不講公式。只拖「速率」，問學生：速率變大，軌跡變大，轉一圈花的時間會不會變？（週期不變）</li>
                 <li>換成負電荷、換磁場方向：軌跡的轉向如何改變？對照開掌定則。</li>
-                <li>看即時數據：磁力作功 = 0、動能不變。講義「磁力恆＿＿、做＿＿運動」的空格。</li>
+                <li>看即時數據：磁力作功 = 0、動能不變。讓學生完成「磁力恆＿＿、做＿＿運動」。</li>
                 <li>模式②：速度有一個分量沿磁場：螺旋，並用「106 指考情境」演示電子在 E、B 同向時的螺旋。</li>
-                <li>模式③：用速度選擇器 v = E/B，再調離 E/B，看擺線；加入重力，對照範例 5 的油滴。</li>
+                <li>模式③：用速度選擇器 v = E/B，再調離 E/B，看擺線；加入重力，對照帶電油滴的平衡。</li>
                 <li>模式④：做荷質比實驗，由 r²–V 求 q/m，用「未知粒子」猜是哪一種粒子。</li>
             </ol>
         </details>
@@ -107,7 +108,7 @@
             <ul>
                 <li>粒子速率加倍，半徑和週期各變為幾倍？質量加倍呢？電荷加倍呢？</li>
                 <li>為什麼磁場無法使粒子加速或減速？那電場可以嗎？</li>
-                <li>β 衰變中，電子、反微中子、質子在磁場中的軌跡各是什麼？（範例 4：荷質比最大，半徑最小）</li>
+                <li>β 衰變中，電子、反微中子、質子在磁場中的軌跡各是什麼？（以相近速率射入時，荷質比越大，半徑越小）</li>
                 <li>速度選擇器：改變粒子的電荷或質量，還能直線通過嗎？只改速率呢？</li>
                 <li>兩粒子經同一電壓加速、進入同一磁場，落點差多少？（質譜儀）</li>
             </ul>

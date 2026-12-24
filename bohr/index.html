@@ -6,6 +6,7 @@
     <title>類氫原子模型 - 李捷物理實驗室</title>
     <link rel="stylesheet" href="../shared/lab.css">
     <link rel="stylesheet" href="../shared/touch.css">
+    <script src="../shared/mobile-text.js"></script>
     <style>
         :root {
             --bg-color: #0a0c10;
@@ -211,6 +212,28 @@
         </div>
 </div>
 
+<div class="container" style="width:95%; margin-top:16px">
+    <div class="card">
+        <div class="card-title">能階圖（箭頭：向下放出光子、向上吸收光子）</div>
+        <div class="canvas-wrap"><canvas id="cvLevel" width="760" height="420"></canvas></div>
+    </div>
+    <div class="card">
+        <div class="card-title">光譜線（n ≤ 6 之間的躍遷）</div>
+        <div class="canvas-wrap"><canvas id="cvSpec" width="760" height="280"></canvas></div>
+        <div class="fit-text" id="specTxt" style="margin-top:8px"></div>
+    </div>
+
+    <div class="card teach">
+        <div class="card-title">公式與教學提示</div>
+        <details open><summary>核心公式（符號與單位）</summary><ul><li>能階：<b>E<sub>n</sub> = −13.6 Z²／n²</b>（eV）；n：主量子數 1、2、3…，Z：原子序。E = 0 表示電子剛好脫離原子。</li><li>躍遷放出或吸收的光子：<b>ΔE = hf = hc／λ</b>；實用式 <b>λ（nm）= 1240／ΔE（eV）</b>。</li><li>軌道半徑：<b>r<sub>n</sub> = n² a₀／Z</b>，a₀ = 52.9 pm；角動量 <b>L = nh／2π</b>（J·s）。</li><li>光譜線系：躍遷到 n = 1 為<b>來曼系</b>、n = 2 為<b>巴耳末系</b>、n = 3 為<b>帕申系</b>。氫原子的三個線系依序主要在紫外光、可見光（及近紫外光）、紅外光。</li></ul>
+            <p class="assume">理想化假設：採用波耳模型：原子核靜止，只有一個電子，作圓周運動；不計自旋、相對論效應與精細結構。只適用於類氫原子（H、He⁺、Li²⁺…）。軌道圖把不同 Z 的半徑放大成一樣大，實際大小看圖中的比例尺。計算取 13.6 eV 與 hc = 1240 eV·nm，波長與精確值約差 0.1%。</p></details>
+        <details><summary>建議講解順序</summary><ol><li>先看 Z = 1：對照軌道圖與能階圖，n 越大能階越密。</li><li>從 n = 1 按到 n = 2：吸收 10.2 eV。再按回 n = 1：放出相同能量的光子。</li><li>依序做 3→2、4→2、5→2：三條都是可見光，看光譜圖上的位置與顏色。</li><li>比較 4→3：能量差小，落在紅外光。</li><li>把 Z 改成 2：能階變 4 倍、波長變 1/4；找出 He⁺ 的 4→2 與氫的 2→1 波長相同。</li></ol></details>
+        <details><summary>可以問學生的問題</summary><ul><li>氫原子在 n = 4，回到基態的過程最多可能看到幾種光子？（大量原子時 6 種）</li><li>用 12.0 eV 的光子照射基態氫原子，會被吸收嗎？（不會，沒有剛好 12.0 eV 的能階差）</li><li>要使基態氫原子游離，至少需要多少能量？（13.6 eV）</li><li>為什麼巴耳末系最早被發現？（有四條線在可見光範圍）</li></ul></details>
+        <details><summary>常見迷思</summary><ul><li><b>「軌道越外面，能量越低」</b>：相反，n 越大能量越高（越接近 0）。</li><li><b>「光子能量只要大於能階差就會被吸收」</b>：必須剛好等於能階差；只有超過游離能時，多餘的能量才會成為電子的動能。（用電子撞擊則可以只給部分能量）</li><li><b>「電子真的沿圓形軌道繞行」</b>：波耳模型能算對氫的能階，但現代量子力學以機率分布描述電子。</li><li><b>「能量是負的，表示不合理」</b>：負號表示電子被束縛，零點取在無窮遠處。</li></ul></details>
+    </div>
+</div>
+
+<script src="../shared/lab.js"></script>
 <script>
     const canvas = document.getElementById('atomCanvas');
     const ctx = canvas.getContext('2d');
@@ -455,7 +478,9 @@
     // --- 控制邏輯 ---
     function changeZ(val) {
         let newZ = parseInt(val);
-        if (newZ < 1) newZ = 1;
+        if (!(newZ >= 1)) newZ = 1;
+        if (newZ > 10) newZ = 10;
+        document.getElementById('zInput').value = newZ;
         atomicZ = newZ;
         
         // 更新名稱
@@ -470,8 +495,8 @@
         document.getElementById('wavelength').innerText = "-";
         document.getElementById('frequency').innerText = "-";
         photon.active = false;
-        
-        // 強制重畫以更新軌道能量標示
+        lastJump = null;
+        drawCharts();
     }
 
     function changeLevel(n) {
@@ -494,6 +519,8 @@
 
         updateDisplay(prevN, targetN, dE, wavelength, frequency);
 
+        lastJump = { a: prevN, b: targetN };
+        drawCharts();
         isTransitioning = true;
         transitionProgress = 0;
         
@@ -532,22 +559,20 @@
             seriesText = '紅外線 (IR)';
         } else { 
             seriesText = '可見光';
-            if (wavelength > 600) color = '#ff0000';
-            else if (wavelength > 500) color = '#00f2ea';
-            else color = '#3a0ca3';
+            color = waveColor(wavelength);
         }
 
         if (dE > 0) {
             photon.type = 'in';
             typeText = `⬆️ 吸收光子`;
             statusBox.style.background = '#333';
-            statusBox.style.color = color;
+            statusBox.style.color = wavelength < 440 || wavelength > 750 ? '#f0f3f8' : color;
             statusBox.style.borderColor = color;
         } else {
             photon.type = 'out';
             typeText = `⬇️ 放出光子`;
             statusBox.style.background = color;
-            statusBox.style.color = (wavelength >= 380 && wavelength <= 750) ? '#000' : '#fff';
+            statusBox.style.color = (wavelength >= 440 && wavelength <= 640) ? '#000' : '#fff';
             statusBox.style.borderColor = color;
         }
 
@@ -555,6 +580,65 @@
         photon.color = color;
         photon.active = true;
     }
+
+    // --- 能階圖與光譜 ---
+    let lastJump = null;
+    const NMAX = 6;
+    const EN = n => -13.6 * atomicZ * atomicZ / (n * n);                     // eV
+    const LAM = (a, b) => 1240 / Math.abs(EN(a) - EN(b));                    // nm
+    const SERIES = { 1: ['來曼系', '#b18cff'], 2: ['巴耳末系', '#ffcc00'], 3: ['帕申系', '#ff8f6b'] };
+
+    // 波長（nm）→ 近似的螢幕顏色；可見光以外：紫外光用淡紫、紅外光用暗紅表示
+    function waveColor(l) {
+        if (l < 380) return '#b18cff';
+        if (l > 750) return '#c0563f';
+        let r = 0, g = 0, b = 0;
+        if (l < 440) { r = (440 - l) / 60; b = 1; } else if (l < 490) { g = (l - 440) / 50; b = 1; } else if (l < 510) { g = 1; b = (510 - l) / 20; }
+        else if (l < 580) { r = (l - 510) / 70; g = 1; } else if (l < 645) { r = 1; g = (645 - l) / 65; } else r = 1;
+        const f = l < 420 ? .45 + .55 * (l - 380) / 40 : l > 700 ? .45 + .55 * (750 - l) / 50 : 1;
+        const c = v => Math.round(255 * Math.pow(v * f, .8)).toString(16).padStart(2, '0');
+        return '#' + c(r) + c(g) + c(b);
+    }
+
+    function drawCharts() {
+        const { txt, arrow } = Lab;
+        // 能階圖：直軸為能量（線性比例）
+        const L = document.getElementById('cvLevel').getContext('2d'), W = 760, top = 46, H = 330;
+        const Y = n => top + H * (n === Infinity ? 0 : 1 / (n * n)), x0 = 150, x1 = 590;
+        L.fillStyle = '#080a0f'; L.fillRect(0, 0, W, 420);
+        L.strokeStyle = '#6a7a92'; L.lineWidth = 1.5; L.setLineDash([6, 5]); L.beginPath(); L.moveTo(x0, Y(Infinity)); L.lineTo(x1, Y(Infinity)); L.stroke(); L.setLineDash([]);
+        for (let n = 1; n <= NMAX; n++) { L.strokeStyle = n === (lastJump ? lastJump.b : currentN) ? '#00d4ff' : '#c3d0e4'; L.lineWidth = n > 3 ? 1.5 : 2.5; L.beginPath(); L.moveTo(x0, Y(n)); L.lineTo(x1, Y(n)); L.stroke(); }
+        txt(L, 'n = 1', x0 - 12, Y(1), '#f0f3f8', 17, 'right'); txt(L, `${EN(1).toFixed(2)} eV`, x1 + 12, Y(1), '#f0f3f8', 17);
+        txt(L, 'n = 2', x0 - 12, Y(2), '#f0f3f8', 17, 'right'); txt(L, `${EN(2).toFixed(2)} eV`, x1 + 12, Y(2), '#f0f3f8', 17);
+        txt(L, 'n = 3', x0 - 12, Y(3) + 8, '#f0f3f8', 17, 'right'); txt(L, `${EN(3).toFixed(2)} eV`, x1 + 12, Y(3) + 8, '#f0f3f8', 17);
+        txt(L, 'n = 4、5…∞', x0 - 12, Y(Infinity) - 12, '#9aa8bd', 15, 'right'); txt(L, '0 eV（游離）', x1 + 12, Y(Infinity) - 12, '#9aa8bd', 15);
+        let x = x0 + 26;
+        for (const lo of [1, 2, 3]) {
+            const xs = x;
+            for (let hi = lo + 1; hi <= NMAX; hi++) { arrow(L, x, Y(hi), x, Y(lo) - 1, waveColor(LAM(hi, lo)), 2, 8, null, 1); x += 23; }
+            txt(L, SERIES[lo][0], (xs + x - 23) / 2, Y(lo) + 20, SERIES[lo][1], 15, 'center'); x += 28;
+        }
+        if (lastJump) { const { a, b } = lastJump, xj = x1 - 26; arrow(L, xj, Y(a), xj, Y(b), '#ffffff', 5, 14, null, 1); }
+        // 光譜：上排為對數波長軸，下排放大可見光
+        const S = document.getElementById('cvSpec').getContext('2d'), sx0 = 30, sx1 = 730;
+        const l0 = 100 / (atomicZ * atomicZ) * .8, l1 = Math.max(10000 / (atomicZ * atomicZ), 1000), X = l => sx0 + (sx1 - sx0) * Math.log(l / l0) / Math.log(l1 / l0), V = l => sx0 + (sx1 - sx0) * (l - 380) / 370;
+        S.fillStyle = '#080a0f'; S.fillRect(0, 0, W, 280);
+        txt(S, '全部譜線（對數軸，nm）', sx0, 18, '#c3d0e4', 15);
+        S.fillStyle = '#10151f'; S.fillRect(sx0, 34, sx1 - sx0, 56);
+        for (let l = 380; l < 750; l += 5) { S.fillStyle = waveColor(l) + '38'; S.fillRect(X(l), 34, X(l + 5) - X(l) + .5, 56); }
+        for (const p of [1, 10, 100, 1000, 10000]) for (const k of [1, 2, 5]) { const l = p * k; if (l < l0 || l > l1) continue; S.strokeStyle = '#3a4558'; S.lineWidth = 1; S.beginPath(); S.moveTo(X(l), 90); S.lineTo(X(l), 97); S.stroke(); txt(S, String(l), X(l), 110, '#8a99ad', 13, 'center'); }
+        txt(S, '可見光 380～750 nm', sx0, 150, '#c3d0e4', 15);
+        S.fillStyle = '#10151f'; S.fillRect(sx0, 166, sx1 - sx0, 56);
+        const vis = [];
+        for (let lo = 1; lo < NMAX; lo++) for (let hi = lo + 1; hi <= NMAX; hi++) {
+            const l = LAM(hi, lo), on = lastJump && Math.min(lastJump.a, lastJump.b) === lo && Math.max(lastJump.a, lastJump.b) === hi;
+            S.strokeStyle = on ? '#ffffff' : waveColor(l); S.lineWidth = on ? 5 : 2.5; S.beginPath(); S.moveTo(X(l), on ? 26 : 34); S.lineTo(X(l), 90); S.stroke();
+            if (l >= 380 && l <= 750) { vis.push([hi, lo, l]); S.strokeStyle = waveColor(l); S.lineWidth = on ? 8 : 4; S.beginPath(); S.moveTo(V(l), 166); S.lineTo(V(l), 222); S.stroke(); txt(S, l.toFixed(0), V(l), 240, on ? '#ffffff' : '#c3d0e4', 15, 'center'); }
+        }
+        document.getElementById('specTxt').innerHTML = (vis.length ? '可見光譜線：' + vis.sort((p, q) => q[2] - p[2]).map(v => `<b>${v[0]}→${v[1]}</b>（${v[2].toFixed(1)} nm）`).join('、') : '這個離子在 n ≤ 6 之間沒有可見光譜線。') + (lastJump ? `<br>白色標示：剛才的 ${lastJump.a}→${lastJump.b} 躍遷，λ = ${LAM(lastJump.a, lastJump.b).toFixed(1)} nm。` : '');
+    }
+    drawCharts();
+    addEventListener('resize', () => setTimeout(drawCharts, 450));
 
     // 初始化
     requestAnimationFrame(draw);

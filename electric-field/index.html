@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="../shared/lab-exp.css">
     <link rel="stylesheet" href="../shared/lab-mobile.css">
     <link rel="stylesheet" href="../shared/touch.css">
+    <script src="../shared/mobile-text.js"></script>
     <style>
         [hidden] { display: none !important; }
         .fit-text { margin-top: 8px; font-size: .95rem; color: #c3d0e4; line-height: 1.8; }
@@ -95,7 +96,7 @@
         if (m > 1e-6 && !(S.hid && S.mode !== 'pt')) { const L = Math.min(90, 18 + 14 * Math.log10(1 + m)); arrow(c, px, py, px + ex / m * L, py + ey / m * L, '#00e676', 4, 12); }
         c.strokeStyle = '#00e676'; c.lineWidth = 3; c.beginPath(); c.moveTo(px - 12, py); c.lineTo(px + 12, py); c.moveTo(px, py - 12); c.lineTo(px, py + 12); c.stroke();
         if (S.tc) { c.fillStyle = '#ffffff'; c.beginPath(); c.arc(S.tc.x, S.tc.y, 6, 0, 7); c.fill(); c.strokeStyle = 'rgba(255,255,255,.5)'; c.lineWidth = 1.5; c.beginPath(); S.tc.tr.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.stroke(); }
-        txt(c, '比例尺 10 cm', 14, 392, '#6a7a92', 16); c.strokeStyle = '#6a7a92'; c.lineWidth = 2; c.beginPath(); c.moveTo(124, 386); c.lineTo(224, 386); c.stroke();
+        txt(c, '比例尺 10 cm', 14, 392, '#6a7a92', 16); c.strokeStyle = '#6a7a92'; c.lineWidth = 2; c.beginPath(); const sx0 = LabNarrow(c) ? 190 : 124; c.moveTo(sx0, 386); c.lineTo(sx0 + 100, 386); c.stroke();
     }
     function panels() {
         const [px, py] = S.probe, [ex, ey, v] = field(px, py), m = Math.hypot(ex, ey), q = x => (S.hid && S.mode !== 'pt') ? '？' : x, ang = ((deg(Math.atan2(-ey, ex)) % 360) + 360) % 360;

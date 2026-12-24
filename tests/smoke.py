@@ -45,6 +45,23 @@ def check_page(ctx, page):
             fails.append(f"canvas「{c['id']}」沒有繪製內容（{c['painted']}）")
     if page and not any(c["vis"] for c in cvs):
         warns.append("頁面上沒有可見的 canvas")
+    if page == "diffraction":                      # 曾發生：畫布高度為小數時，波的下半部全黑
+        for w in (360, 375, 390, 393, 402, 412, 414, 430):
+            pg.set_viewport_size({"width": w, "height": 800}); pg.reload(); pg.wait_for_timeout(250)
+            up, dn = pg.evaluate("""() => { const c = document.querySelector('canvas'), x = c.getContext('2d'), h = c.height - 80;
+              const f = (a, b) => { const X = Math.floor(c.width * .6), d = x.getImageData(X, a, c.width - X, b - a).data; let s = 0; for (let i = 2; i < d.length; i += 4) s += d[i]; return s * 4 / d.length; };
+              const m = Math.floor(h / 2); return [f(4, m - 4), f(m + 4, h - 4)]; }""")
+            if abs(up - dn) > 5: fails.append(f"寬度 {w}：水波上下半部亮度不同（{up:.0f}／{dn:.0f}）")
+        pg.set_viewport_size({"width": 375, "height": 740}); pg.reload(); pg.wait_for_timeout(400)
+    if page == "":                                 # 首頁：搜尋與年級篩選
+        n = lambda: pg.locator(".unit:visible").count()
+        total = n(); pg.click('[data-g="1"]'); g1 = n(); pg.click('[data-g=""]'); pg.fill("#q", "張力"); q1 = n(); pg.fill("#q", "")
+        if not (total == n() and 0 < g1 < total and 0 < q1 < total): fails.append(f"首頁篩選異常：全部 {total}、高一 {g1}、搜尋 {q1}")
+        links = pg.evaluate("() => [...document.querySelectorAll('.unit')].map(a => a.getAttribute('href'))")
+        for h in links:
+            if not (ROOT / h).exists(): fails.append(f"首頁連結不存在：{h}")
+        miss = [p for p in pages() if p and p != "quiz" and f"{p}/index.html" not in links]
+        if miss: fails.append(f"首頁漏列單元：{miss}")
     btns = pg.evaluate(BUTTONS_JS)
     n_click = 0
     for b in btns:

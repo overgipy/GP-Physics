@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="../shared/lab-exp.css">
     <link rel="stylesheet" href="../shared/lab-mobile.css">
     <link rel="stylesheet" href="../shared/touch.css">
+    <script src="../shared/mobile-text.js"></script>
     <style>
         [hidden] { display: none !important; }
         .fit-text { margin-top: 8px; font-size: .95rem; color: #c3d0e4; line-height: 1.8; }
@@ -74,8 +75,8 @@
         const px = sx + sw + 60, py = 200; c.fillStyle = '#ffcc00'; c.beginPath(); c.moveTo(px, py); c.lineTo(px - 16, py + 150); c.lineTo(px + 16, py + 150); c.closePath(); c.fill();
         c.save(); c.translate(px, py); c.rotate(-S.tilt); c.fillStyle = '#2b6b4a'; c.fillRect(-250, -6, 500, 12); c.strokeStyle = '#00d4ff'; c.lineWidth = 3; c.strokeRect(-244, -3, 238, 6);
         const ex = -244; c.fillStyle = '#00d4ff'; c.beginPath(); c.arc(ex, 0, 9, 0, 7); c.fill(); txt(c, '長 L 的一段（垂直紙面）', ex + 16, -16, '#00d4ff', 16);
-        if (Math.abs(F) > 1e-7) { const al = Math.sign(F) * Math.min(100, 20 + Math.abs(F) * 9e4); arrow(c, ex, 0, ex, al, '#ff6b81', 4, 12); txt(c, '磁力 F', ex + 12, al * 0.8 + 6, '#ff6b81', 18); }
-        if (m() > 0) { const s = 12 + Math.sqrt(m()) * 1.6; c.fillStyle = '#ff9f43'; c.fillRect(244 - s / 2, -6 - s, s, s); arrow(c, 244, 6, 244, 6 + Math.min(100, 20 + Wt * 9e4), '#ffcc00', 4, 12); txt(c, '砝碼重 mg', 232, 60, '#ffcc00', 18, 'right'); }
+        if (Math.abs(F) > 1e-7) { const al = Math.sign(F) * Math.min(100, 20 + Math.abs(F) * 9e4); arrow(c, ex, 0, ex, al, '#ff4d6d', 4, 12); txt(c, '磁力 F', ex + 12, al * 0.8 + 6, '#ff4d6d', 18); }
+        if (m() > 0) { const s = 12 + Math.sqrt(m()) * 1.6; c.fillStyle = '#ff9f43'; c.fillRect(244 - s / 2, -6 - s, s, s); arrow(c, 244, 6, 244, 6 + Math.min(100, 20 + Wt * 9e4), '#ff4d6d', 4, 12); txt(c, '砝碼重 mg', 232, 60, '#ff4d6d', 18, 'right'); }
         c.restore();
         txt(c, Math.abs(net) < 0.015 * ref && ref > 1e-6 ? '平衡 ✓' : net > 0 ? '磁力較大：導線端下沉' : '導線端上翹', 560, 40, Math.abs(net) < 0.015 * ref && ref > 1e-6 ? '#00e676' : '#ff6b81', 22, 'center');
     }

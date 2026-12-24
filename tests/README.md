@@ -32,16 +32,14 @@ python3 tests/snapshot.py compare /tmp/before /tmp/after
 並記錄每個元素的計算後樣式；`compare` 逐像素、逐樣式屬性比對並列出差異。
 （使用 p5.js 的四個單元動畫起始時間不完全可控，波形相位偶爾會差一格，重跑即可。）
 
-## CDN
+## 外部函式庫
 
-`diffraction`、`n-slit`、`photoelectric`、`refraction` 用 CDN 上的 p5.js，`elastic-collision` 用 Chart.js。
-測試環境連不到 CDN 時，把 `p5.js`、`chart.umd.js` 放進一個資料夾，再設定環境變數：
-
-```bash
-TEST_VENDOR_DIR=/path/to/vendor python3 tests/run_all.py
-```
+`diffraction`、`n-slit`、`photoelectric`、`refraction` 用 p5.js，`elastic-collision` 用 Chart.js，
+檔案都放在 `shared/vendor/`，不必連外部網站。
 
 ## 新增單元時
 
+0. 在根目錄的 `units.js` 加一行（首頁卡片、搜尋、年級篩選會自動更新）；頁面 `<head>` 引用 `../shared/mobile-text.js`，手機上圖內的字才會放大。
+   向量顏色請照 `shared/lab.css` 開頭的說明。
 1. 單元資料夾放好 `index.html` 後，`smoke.py` 會自動納入。
 2. 在 `formulas.py` 加一個 `t_單元名(ctx)` 函式並登記到 `TESTS`，至少驗證該單元的核心公式。

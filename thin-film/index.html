@@ -6,6 +6,7 @@
     <title>薄膜干涉 - 李捷物理實驗室</title>
 <link rel="stylesheet" href="../shared/lab.css">
 <link rel="stylesheet" href="../shared/touch.css">
+<script src="../shared/mobile-text.js"></script>
 <style>
         .mode-btn { flex: 1 1 220px; background: var(--bg-control); color: var(--text-main); border: 2px solid #2c3749; border-radius: 8px; padding: 10px 12px; font-size: .92rem; cursor: pointer; text-align: left; } .control-group.off { display: none; } canvas { display: block; width: 100%; height: auto; touch-action: pan-y; } .legend span::before { content: ""; display: inline-block; width: 14px; height: 4px; margin-right: 6px; vertical-align: middle; border-radius: 2px; background: var(--c); } .meter-value { font-size: 1.25rem; font-weight: bold; font-family: monospace; }
         .fit-text { margin-top: 8px; font-size: .95rem; color: #c3d0e4; line-height: 1.8; }
@@ -137,7 +138,7 @@
         line(P1[0], P1[1], P2[0], P2[1], 'rgba(255,255,255,.8)', 2.5); line(P2[0], P2[1], P3[0], P3[1], '#ff9f43', 3);
         line(P1[0], ytop, P1[0] + L * s1, ytop - L * c1, '#35d6ff', 4); line(P3[0], ytop, P3[0] + L * s1, ytop - L * c1, '#ff9f43', 4);
         arrow(P1[0] + L * s1 * .6, ytop - L * c1 * .6, P1[0] + L * s1 * .7, ytop - L * c1 * .7, '#35d6ff', 4, 12); arrow(P3[0] + L * s1 * .6, ytop - L * c1 * .6, P3[0] + L * s1 * .7, ytop - L * c1 * .7, '#ff9f43', 4, 12);
-        txt('━ 光線 1（上表面反射）', x0 + 200, 24, '#35d6ff', 13); txt('━ 光線 2（下表面反射）', x0 + 200, 46, '#ff9f43', 13);
+        txt(LabNarrow(c) ? '━ 光線 1（上）' : '━ 光線 1（上表面反射）', x0 + 200, 24, '#35d6ff', 13); txt(LabNarrow(c) ? '━ 光線 2（下）' : '━ 光線 2（下表面反射）', x0 + 200, 46, '#ff9f43', 13);
         if (f.r12 < 0) txt('π', P1[0] + 14, ytop - 14, '#ff6b81', 18); if (f.r23 < 0) txt('π', P2[0] + 14, ybot + 14, '#ff6b81', 18);
         txt(f.r12 < 0 ? '上表面：n 小→大，相位改變 π' : '上表面：n 大→小，相位不變', x0 + 10, 330, f.r12 < 0 ? '#ff6b81' : '#9aa8bd', 13); txt(f.r23 < 0 ? '下表面：n 小→大，相位改變 π' : '下表面：n 大→小，相位不變', x0 + 10, 352, f.r23 < 0 ? '#ff6b81' : '#9aa8bd', 13);
         return f;

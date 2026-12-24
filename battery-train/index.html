@@ -6,6 +6,7 @@
     <title>電池小火車 - 李捷物理實驗室</title>
 <link rel="stylesheet" href="../shared/lab.css">
 <link rel="stylesheet" href="../shared/touch.css">
+<script src="../shared/mobile-text.js"></script>
 <style>
         .mode-btn { flex: 1 1 220px; background: var(--bg-control); color: var(--text-main); border: 2px solid #2c3749; border-radius: 8px; padding: 10px 12px; font-size: .92rem; cursor: pointer; text-align: left; } .control-group.off { display: none; } canvas { display: block; width: 100%; height: auto; touch-action: pan-y; } .legend span::before { content: ""; display: inline-block; width: 14px; height: 4px; margin-right: 6px; vertical-align: middle; border-radius: 2px; background: var(--c); } .meter-value { font-size: 1.25rem; font-weight: bold; font-family: monospace; }
         .fit-text { margin-top: 8px; font-size: .95rem; color: #c3d0e4; line-height: 1.8; }
@@ -15,7 +16,7 @@
 <div class="nav"><a href="../index.html">← 返回首頁</a></div>
 <header>
     <h1>🚂 電池小火車</h1>
-    <p class="subtitle">乾電池＋兩顆磁鐵放進銅線螺線管　｜　電流 × 磁場 → 磁力 → 電池車前進（講義 p.14 第 26 題）</p>
+    <p class="subtitle">乾電池＋兩顆磁鐵放進銅線螺線管　｜　電流 × 磁場 → 磁力 → 電池車前進</p>
 </header>
 <div class="container">
     <div class="card">
@@ -50,7 +51,7 @@
     </div>
 
     <div class="card">
-        <div class="card-title">講義第 26 題</div>
+        <div class="card-title">課堂練習：電池車往哪裡走？</div>
         <div class="fit-text">(1) 螺線管內的電流方向？　(2) 電池負極所接磁鐵的磁極？　(3) 電池受力方向？<br>請先想，再按下列按鈕。圖中正極所接磁鐵的 N 極靠電池，正極在左側。</div>
         <div class="btn-row" style="margin-top:8px"><button class="btn" id="btnAns">顯示解答</button><button class="btn orange" id="btnSetup">把設定調成題目的情形</button></div>
         <div class="fit-text" id="quizA"></div>
