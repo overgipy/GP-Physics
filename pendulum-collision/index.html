@@ -69,8 +69,8 @@
             </div>
             
             <div class="btn-group">
-                <button id="btn_play">釋放單擺 (Play)</button>
-                <button id="btn_reset" class="btn-reset">重置 (Reset)</button>
+                <button id="btn_play">▶ 釋放單擺</button>
+                <button id="btn_reset" class="btn-reset">↺ 重設</button>
             </div>
         </div>
 
@@ -81,7 +81,7 @@
         </div>
 
         <div class="card">
-            <div class="card-title">📊 碰撞後即時物理數據分析</div>
+            <div class="card-title">📊 碰撞後即時數據</div>
             
             <div class="data-section">
                 <div class="data-section-title" style="border-color: #888;">碰撞瞬間初始數據</div>
@@ -124,7 +124,7 @@
 
             <div class="transfer-bar-container">
                 <div style="display:flex; justify-content:space-between; color:#fff; font-weight:bold;">
-                    <span>動能轉移比例 (Transfer Efficiency)</span>
+                    <span>動能轉移比例</span>
                     <span id="dat_efficiency" style="color:var(--yellow); font-size:1.2em;">0.0 %</span>
                 </div>
                 <div class="progress-bg">
@@ -135,7 +135,16 @@
 
         </div>
 
+    
+    <div class="card teach">
+        <div class="card-title">公式與教學提示</div>
+        <details open><summary>核心公式（符號與單位）</summary><ul><li>擺錘下擺（力學能守恆）：<b>v₀ = √(2gL(1 − cosθ))</b>；L：擺長（m），θ：釋放角度，g = 9.8 m/s²。</li><li>一維完全彈性碰撞（木塊原本靜止）：<b>v<sub>m</sub> = (m − M)v₀／(m + M)</b>，<b>v<sub>M</sub> = 2m v₀／(m + M)</b>（m/s）。</li><li>動能轉移比例：<b>4mM／(m + M)²</b>，m = M 時等於 100%。</li><li>繩張力：<b>T − mg cosθ = mv²／L</b>；碰撞前在最低點 <b>T = mg(3 − 2cosθ)</b>，θ 用釋放角度（N）。</li><li>碰撞後擺錘上升的高度：<b>h′ = [(m − M)／(m + M)]² h</b>。</li></ul>
+            <p class="assume">理想化假設：繩子不可伸長、質量不計；擺錘與木塊視為質點；地面光滑、不計空氣阻力；碰撞時間極短，且為正向完全彈性碰撞。</p></details>
+        <details><summary>建議講解順序</summary><ol><li>先不碰撞：由釋放角度算 v₀，按釋放後對照數據。</li><li>取 m = M：擺錘停下，木塊帶走全部動能。</li><li>取 M &gt; m：擺錘反彈。請學生預測反彈後擺多高。</li><li>取 M &lt; m：擺錘繼續向前，兩者同向運動。</li><li>比較碰撞前、後瞬間最低點的張力：速率變了，張力跟著變。</li></ol></details>
+        <details><summary>可以問學生的問題</summary><ul><li>擺錘要反彈，質量比要符合什麼條件？（M &gt; m）</li><li>M 非常大時，木塊得到的動量趨近多少？動能呢？（動量趨近 2mv₀，動能趨近 0）</li><li>改變 g，碰撞後擺錘上升的高度比例會變嗎？（不會，只和質量比有關）</li><li>釋放角度 90°，最低點的張力是多少？（3mg）</li></ul></details>
+        <details><summary>常見迷思</summary><ul><li><b>「最低點張力等於 mg」</b>：擺錘在作圓周運動，張力要多提供向心力。</li><li><b>「木塊得到最多動量時，也得到最多動能」</b>：M 越大動量越大，但動能在 m = M 時最大。</li><li><b>「擺動過程動量守恆」</b>：擺動時繩張力和重力都在作用，守恆的是力學能；只有碰撞瞬間水平動量守恆。</li></ul></details>
     </div>
+</div>
 
     <script>
         const canvas = document.getElementById('simCanvas');

@@ -53,6 +53,15 @@ def check_page(ctx, page):
               const m = Math.floor(h / 2); return [f(4, m - 4), f(m + 4, h - 4)]; }""")
             if abs(up - dn) > 5: fails.append(f"寬度 {w}：水波上下半部亮度不同（{up:.0f}／{dn:.0f}）")
         pg.set_viewport_size({"width": 375, "height": 740}); pg.reload(); pg.wait_for_timeout(400)
+    if page == "":                                 # 首頁：搜尋與年級篩選
+        n = lambda: pg.locator(".unit:visible").count()
+        total = n(); pg.click('[data-g="1"]'); g1 = n(); pg.click('[data-g=""]'); pg.fill("#q", "張力"); q1 = n(); pg.fill("#q", "")
+        if not (total == n() and 0 < g1 < total and 0 < q1 < total): fails.append(f"首頁篩選異常：全部 {total}、高一 {g1}、搜尋 {q1}")
+        links = pg.evaluate("() => [...document.querySelectorAll('.unit')].map(a => a.getAttribute('href'))")
+        for h in links:
+            if not (ROOT / h).exists(): fails.append(f"首頁連結不存在：{h}")
+        miss = [p for p in pages() if p and p != "quiz" and f"{p}/index.html" not in links]
+        if miss: fails.append(f"首頁漏列單元：{miss}")
     btns = pg.evaluate(BUTTONS_JS)
     n_click = 0
     for b in btns:

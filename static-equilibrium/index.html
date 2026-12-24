@@ -82,7 +82,7 @@
         c.strokeStyle = r.slip ? '#ff6b81' : '#c9a35c'; c.lineWidth = 8; c.beginPath(); c.moveTo(bx, by); c.lineTo(tx, ty); c.stroke();
         const P = s => [bx + s * sc * Math.cos(a), by - s * sc * Math.sin(a)], [hx, hy] = P(d()), [gx, gy] = P(2);
         c.fillStyle = '#00d4ff'; c.beginPath(); c.arc(hx - 10, hy - 16, 13, 0, 7); c.fill();
-        arrow(c, hx, hy, hx, hy + mp() * G * k, '#ff4d6d', 3); txt(c, '人的重力', hx - 8, hy + mp() * G * k + 4, '#ff4d6d', 17, 'right');
+        arrow(c, hx, hy, hx, hy + mp() * G * k, '#ff4d6d', 3); txt(c, '人的重力', hx + 10, hy + mp() * G * k * 0.45, '#ff4d6d', 17);
         if (ml() > 0) { arrow(c, gx, gy, gx, gy + ml() * G * k, '#ff4d6d', 3); txt(c, '梯重', gx + 8, gy + ml() * G * k, '#ff4d6d', 17); }
         arrow(c, tx, ty, tx - r.Nw * k, ty, '#ff4d6d', 3); txt(c, 'N牆', tx - r.Nw * k - 6, ty - 8, '#ff4d6d', 17, 'right');
         arrow(c, bx, by, bx, by - r.Nf * k * 0.5, '#ff4d6d', 3); txt(c, 'N地', bx - 8, by - r.Nf * k * 0.5, '#ff4d6d', 17, 'right');

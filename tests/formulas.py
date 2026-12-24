@@ -636,6 +636,35 @@ def t_cyclotron(ctx):
     check("迴旋加速器 頁面荷質比 = 獨立計算", num(text(pg, "qmTrue")), q * e / (m * u) / 1e7, 0.001)
 
 
+def t_bohr(ctx):
+    pg = open_page(ctx, "bohr", frozen=True)
+    def jump(a, b):
+        pg.evaluate("([a, b]) => { currentN = a; isTransitioning = false; changeLevel(b); }", [a, b])
+        return num(text(pg, "deltaE")), num(text(pg, "wavelength"))
+    for a, b, lam in ((3, 2, 656.5), (4, 2, 486.3), (5, 2, 434.2), (2, 1, 121.6), (4, 3, 1875.6)):
+        e, l = jump(a, b)
+        check(f"氫 {a}→{b} ΔE (eV)", e, 13.6 * abs(1 / b**2 - 1 / a**2), 0.002, 0.006)
+        check(f"氫 {a}→{b} 波長 (nm)", l, lam, 0.002)
+    vis = text(pg, "specTxt")
+    check("氫 n≤6 可見光譜線有 4 條", vis.split("nm）")[:-1].__len__(), 4, 0)
+    pg.evaluate("changeZ(2)")
+    check("He⁺ 4→2 與氫 2→1 波長相同", jump(4, 2)[1], 121.6, 0.002)
+    pg.close()
+
+
+def t_pendulum_collision(ctx):
+    pg = open_page(ctx, "pendulum-collision", frozen=True)
+    for m, M, th in ((1, 2, 60), (2, 2, 60), (3, 1, 90)):
+        pg.click("#btn_reset"); set_val(pg, "sl_m", m); set_val(pg, "sl_M", M); set_val(pg, "sl_theta", th)
+        pg.click("#btn_play"); step(pg, 90)
+        v0 = math.sqrt(2 * 9.8 * (1 - math.cos(math.radians(th))))
+        check(f"m={m} M={M} 碰前速率", num(text(pg, "dat_v0")), v0, 0.005)
+        check(f"m={m} M={M} 木塊速率 2mv₀/(m+M)", num(text(pg, "dat_vM")), 2 * m * v0 / (m + M), 0.005)
+        check(f"m={m} M={M} 動能轉移比例 4mM/(m+M)²", num(text(pg, "dat_efficiency")), 400 * m * M / (m + M)**2, 0.005)
+        check(f"m={m} M={M} 最低點張力 mg(3−2cosθ)", num(text(pg, "dat_T0")), m * 9.8 * (3 - 2 * math.cos(math.radians(th))), 0.005)
+    pg.close()
+
+
 TESTS = {"shared": t_shared, "oscillation": t_oscillation, "projectile": t_projectile, "lens-mirror": t_lens,
          "calorimetry": t_calorimetry, "refraction": t_refraction, "doppler": t_doppler,
          "lc-circuit": t_lc, "rigid-rotation": t_rigid, "standing-wave": t_standing,
@@ -650,7 +679,9 @@ TESTS = {"shared": t_shared, "oscillation": t_oscillation, "projectile": t_proje
          "radioactive-decay": t_decay,
          "ball-race": t_race,
          "brachistochrone": t_brach,
-         "cyclotron": t_cyclotron}
+         "cyclotron": t_cyclotron,
+         "bohr": t_bohr,
+         "pendulum-collision": t_pendulum_collision}
 
 
 def main():

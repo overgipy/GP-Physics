@@ -39,5 +39,7 @@ python3 tests/snapshot.py compare /tmp/before /tmp/after
 
 ## 新增單元時
 
+0. 在根目錄的 `units.js` 加一行（首頁卡片、搜尋、年級篩選會自動更新）；頁面 `<head>` 引用 `../shared/mobile-text.js`，手機上圖內的字才會放大。
+   向量顏色請照 `shared/lab.css` 開頭的說明。
 1. 單元資料夾放好 `index.html` 後，`smoke.py` 會自動納入。
 2. 在 `formulas.py` 加一個 `t_單元名(ctx)` 函式並登記到 `TESTS`，至少驗證該單元的核心公式。

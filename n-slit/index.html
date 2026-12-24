@@ -63,13 +63,31 @@
         </div>
     </div>
 
+
+    <div class="btn-row" style="margin-bottom:10px; justify-content:center">
+        <button class="btn green" id="btnPlay">⏸ 暫停</button>
+        <button class="btn secondary" id="btnReset">↺ 重設</button>
+    </div>
     <div id="canvas-container"></div>
 
     <div class="analysis-container">
         <div id="comment" class="status-text">正在模擬干涉圖樣...</div>
     </div>
 
+    <div class="card teach" style="width:100%; max-width:600px; margin-top:12px">
+        <div class="card-title">公式與教學提示</div>
+        <details open><summary>核心公式（符號與單位）</summary><ul><li>主亮紋（建設性干涉）：<b>d sinθ = mλ</b>，m = 0、±1、±2…；d：相鄰狹縫的間距（m），λ：波長（m）。</li><li>雙狹縫的暗紋：<b>d sinθ = (m + ½)λ</b>。小角度時，屏幕上相鄰亮紋間距 <b>Δy = λL／d</b>；L：狹縫到屏幕的距離（m）。</li><li>N 條縫的強度：<b>I ∝ (sinNα／sinα)² · (sinβ／β)²</b>，α = πd sinθ／λ、β = πw sinθ／λ。前項是干涉，後項是單縫繞射的包絡（紅色虛線）。</li><li>主亮紋的位置只由 d、λ 決定；N 越大，主亮紋越細，峰值強度與 N² 成正比。</li></ul>
+            <p class="assume">理想化假設：各狹縫同相、等寬、等間距，光源為單一波長；上方波場把每條縫當作一個點波源（沒有畫出縫寬的效果），下方曲線是遠場的精確公式，並除以 N²，使最大值固定，方便比較粗細。滑桿的長度是畫面單位，只看比值。</p></details>
+        <details><summary>建議講解順序</summary><ol><li>N = 2：先認出波峰疊波峰的亮線與相消的暗線，對照 d sinθ = mλ。</li><li>改 λ：波長變長，條紋變寬。再改 d：縫距變大，條紋變密。</li><li>N 由 2 加到 6：亮紋位置不動，但變細；數一數中間的次亮紋。</li><li>調縫寬 w：看紅色包絡線怎麼限制亮紋高度。</li><li>調到 d = 2w：第 ±2 級亮紋剛好落在包絡線的零點，消失了（缺級）。</li></ol></details>
+        <details><summary>可以問學生的問題</summary><ul><li>把紅光換成藍光，條紋變寬還是變窄？（變窄，λ 變小）</li><li>N 變多，主亮紋的位置會移動嗎？（不會，只由 d、λ 決定）</li><li>為什麼光柵用幾千條縫，而不是兩條？（亮紋極細，波長才分得清楚）</li><li>遮住雙狹縫的其中一條，中央亮紋還在嗎？（剩下單狹縫繞射，只有較寬的亮帶）</li></ul></details>
+        <details><summary>常見迷思</summary><ul><li><b>「暗紋處的能量消失了」</b>：能量重新分配到亮紋，總能量守恆。</li><li><b>「縫越多，條紋間距越大」</b>：間距由 d 與 λ 決定，與 N 無關。</li><li><b>「雙狹縫的每條亮紋一樣亮」</b>：實際受單縫繞射包絡限制，越往外越暗。</li><li><b>「兩個燈泡也能產生干涉條紋」</b>：需要相位差固定的（同調）光源。</li></ul></details>
+    </div>
+
     <script>
+        // 播放控制：依實際時間前進，60 Hz 與 120 Hz 螢幕速度相同
+        let simT = 0, playing = true;
+        document.getElementById('btnPlay').addEventListener('click', e => { playing = !playing; e.target.textContent = playing ? '⏸ 暫停' : '▶ 播放'; });
+        document.getElementById('btnReset').addEventListener('click', () => { simT = 0; document.querySelectorAll('input[type=range]').forEach(r => r.value = r.defaultValue); });
         let sl_N, sl_d, sl_L, sl_w;
         let canvasW, canvasH;
 
@@ -94,7 +112,8 @@
             let d = float(sl_d.value());
             let lambda = float(sl_L.value());
             let w = float(sl_w.value());
-            let time = frameCount * 0.2;
+            if (playing) simT += Math.min(deltaTime, 100) / 1000 * 12;
+            let time = simT;
             // 手機畫面較矮：λ、d、w 用同一個比例縮小再畫，6 條縫都放得下；各量的比值不變，條紋角度也不變
             let zoom = Math.min(1, (canvasH - 24) / (5 * 80 + 20));
             let dPx = d * zoom, wPx = w * zoom;
@@ -111,7 +130,7 @@
             if (N === 2) {
                 msg = "雙狹縫干涉 (Young's Experiment)：觀察亮帶與暗帶的等距分佈。";
             } else {
-                msg = `<span class="highlight">${N} 狹縫干涉</span>：隨著 N 增加，主極大值變得更銳利且更亮，其間出現 N-2 個次極大值。`;
+                msg = `<span class="highlight">${N} 狹縫干涉</span>：隨著 N 增加，主亮紋變得更細更亮，相鄰主亮紋之間有 ${N-2} 個次亮紋。`;
             }
             if (d < lambda) {
                 msg += " <br><span class='warn'>⚠️ 縫距過小 (d < λ)</span>：干涉條紋過寬，可能難以分辨。";
