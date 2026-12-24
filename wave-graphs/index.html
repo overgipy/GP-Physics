@@ -23,8 +23,8 @@
         <div class="mode-bar">
             <button class="mode-btn active" data-mode="free"><b>① 同一列波的兩種圖</b>拖動 P 點、凍結快照，看 y–x 與 y–t 如何對應</button>
             <button class="mode-btn" data-mode="quiz"><b>② 判斷傳播方向與波速</b>給你 y–x 圖與 P 點的 y–t 圖（課後題 8 類型）</button>
-            <button class="mode-btn" data-mode="ex14"><b>③ 範例 14（y–x 圖）</b>兩個時刻的波形，求波速</button>
-            <button class="mode-btn" data-mode="ex13"><b>④ 範例 13（y–t 圖）</b>兩點位移之和恆為零，求波速</button>
+            <button class="mode-btn" data-mode="ex14"><b>③ 由 y–x 圖求波速</b>兩個時刻的波形，求波速</button>
+            <button class="mode-btn" data-mode="ex13"><b>④ 由 y–t 圖求波速</b>兩點位移之和恆為零，求波速</button>
         </div>
         <div class="mode-desc" id="modeDesc"></div>
         <div class="controls-grid" id="ctlFree">
@@ -80,7 +80,7 @@
                 <li>質點的垂直速度：<b>v<sub>y</sub> = ∂y/∂t = −(±v)·∂y/∂x</b>。向右行進的波，y–x 圖「斜率為負」的位置，質點向上運動。</li>
                 <li>兩點相距 Δx：相位差 = 2πΔx/λ。位移總是相反 → Δx = (n + ½)λ；總是相同 → Δx = nλ。</li>
             </ul>
-            <p class="assume">理想化假設：單一頻率的正弦行進波，無衰減；介質質點只作上下（橫向）運動；範例 13、14 的圖形以講義數值重建（範例 13：T = 0.4 s；範例 14：λ = 4 m）。</p>
+            <p class="assume">理想化假設：單一頻率的正弦行進波，無衰減；介質質點只作上下（橫向）運動；模式③取 λ = 4 m，模式④取 T = 0.4 s。</p>
         </details>
         <details><summary>建議講解順序</summary>
             <ol>
@@ -88,15 +88,15 @@
                 <li>勾「顯示下一瞬間的波形」：波形向右平移一點點，P 點就跟著往上（或下）→ 質點只上下動，波形向前傳。</li>
                 <li>按「凍結快照」，再播放一小段：兩條 y–x 曲線的水平間隔就是 vΔt。</li>
                 <li>模式②：學生自己判斷方向與波速，再看解答與驗證動畫。</li>
-                <li>模式③、④：範例 14 的多解性（n 整波）、範例 13 的相位差條件。</li>
+                <li>模式③看多解性（可能多走 n 個整波），模式④看兩點的相位差條件。</li>
             </ol>
         </details>
         <details><summary>可以問學生的問題</summary>
             <ul>
                 <li>y–x 圖的橫軸 1 個週期是什麼？（一個波長）y–t 圖呢？（一個週期）</li>
                 <li>向右行進的波，波峰「右邊」的質點接下來是向上還是向下？（向上，因為波峰要移過來）</li>
-                <li>範例 14：為什麼 t = 0 與 t = 1 秒的波形，無法直接得知波速？（可能多走了整數個波長）</li>
-                <li>範例 13：相距 1.5 cm 的兩點位移和恆為零，波長有哪些可能？</li>
+                <li>模式③：為什麼 t = 0 與 t = 1 秒的波形，無法直接得知波速？（可能多走了整數個波長）</li>
+                <li>模式④：相距 1.5 cm 的兩點位移和恆為零，波長有哪些可能？</li>
             </ul>
         </details>
         <details><summary>常見迷思</summary>
@@ -199,8 +199,8 @@
     }
     function table() {
         const card = el('tableCard'); card.style.display = (S.mode === 'ex13' || S.mode === 'ex14') ? '' : 'none';
-        if (S.mode === 'ex13') { el('tblTitle').textContent = '範例 13：Δx = (n + ½)λ → 波速 v = λ/T 的所有可能值（T = 0.4 s）'; let h = '<table style="width:100%;border-collapse:collapse;font-size:.95rem"><tr style="color:#9aa8bd"><th>n</th><th>λ = 1.5 ÷ (n + ½)</th><th>v = λ ÷ 0.4</th><th>選項</th></tr>'; const L = { 12: 'A', 7.5: 'B', 5: 'C', 2.5: 'D', 1.5: 'E' }; for (let n = 0; n <= 5; n++) { const lam = 1.5 / (n + .5), v = lam / 0.4, key = Object.keys(L).find(k => Math.abs(k - v) < 1e-9); h += `<tr style="border-top:1px solid #222b3a;text-align:center"><td>${n}</td><td>${lam.toFixed(3)} cm</td><td style="color:${key ? '#00e676' : '#c3d0e4'}"><b>${v.toFixed(3)} cm/s</b></td><td>${key ? '(' + L[key] + ') ✔' : '—'}</td></tr>`; } h += '</table><div class="fit-text">答案：<b>(B)(D)(E)</b>（波速 7.5、2.5、1.5 cm/s）。</div>'; el('tbl').innerHTML = h; }
-        else if (S.mode === 'ex14') { el('tblTitle').textContent = '範例 14：不同 n 的波速與週期（向右傳播）'; let h = '<table style="width:100%;border-collapse:collapse;font-size:.95rem"><tr style="color:#9aa8bd"><th>n</th><th>1 s 內前進 (n + ¼)λ</th><th>v (m/s)</th><th>T = λ/v (s)</th><th>0.4 < T < 0.5？</th></tr>'; for (let n = 0; n <= 5; n++) { const v = (n + .25) * 4, T = 4 / v, ok = T > .4 && T < .5; h += `<tr style="border-top:1px solid #222b3a;text-align:center;color:${ok ? '#00e676' : '#c3d0e4'}"><td>${n}</td><td>${v} m</td><td>${v}</td><td>${T.toFixed(3)}</td><td>${ok ? '✔ 答案' : '✘'}</td></tr>`; } h += '</table><div class="fit-text">答案：<b>v = 9 m/s</b>（n = 2，T = 4/9 s）。若波向左，1 秒前進 (n + ¾)λ，v = 3, 7, 11 … m/s，沒有一個使 T 落在 0.4 ~ 0.5 s，所以題目必須指明方向。</div>'; el('tbl').innerHTML = h; }
+        if (S.mode === 'ex13') { el('tblTitle').textContent = '兩點反相：Δx = (n + ½)λ → 波速 v = λ/T 的所有可能值（T = 0.4 s）'; let h = '<table style="width:100%;border-collapse:collapse;font-size:.95rem"><tr style="color:#9aa8bd"><th>n</th><th>λ = 1.5 ÷ (n + ½)</th><th>v = λ ÷ 0.4</th><th>選項</th></tr>'; const L = { 12: 'A', 7.5: 'B', 5: 'C', 2.5: 'D', 1.5: 'E' }; for (let n = 0; n <= 5; n++) { const lam = 1.5 / (n + .5), v = lam / 0.4, key = Object.keys(L).find(k => Math.abs(k - v) < 1e-9); h += `<tr style="border-top:1px solid #222b3a;text-align:center"><td>${n}</td><td>${lam.toFixed(3)} cm</td><td style="color:${key ? '#00e676' : '#c3d0e4'}"><b>${v.toFixed(3)} cm/s</b></td><td>${key ? '(' + L[key] + ') ✔' : '—'}</td></tr>`; } h += '</table><div class="fit-text">答案：<b>(B)(D)(E)</b>（波速 7.5、2.5、1.5 cm/s）。</div>'; el('tbl').innerHTML = h; }
+        else if (S.mode === 'ex14') { el('tblTitle').textContent = '不同 n 的波速與週期（向右傳播）'; let h = '<table style="width:100%;border-collapse:collapse;font-size:.95rem"><tr style="color:#9aa8bd"><th>n</th><th>1 s 內前進 (n + ¼)λ</th><th>v (m/s)</th><th>T = λ/v (s)</th><th>0.4 < T < 0.5？</th></tr>'; for (let n = 0; n <= 5; n++) { const v = (n + .25) * 4, T = 4 / v, ok = T > .4 && T < .5; h += `<tr style="border-top:1px solid #222b3a;text-align:center;color:${ok ? '#00e676' : '#c3d0e4'}"><td>${n}</td><td>${v} m</td><td>${v}</td><td>${T.toFixed(3)}</td><td>${ok ? '✔ 答案' : '✘'}</td></tr>`; } h += '</table><div class="fit-text">答案：<b>v = 9 m/s</b>（n = 2，T = 4/9 s）。若波向左，1 秒前進 (n + ¾)λ，v = 3, 7, 11 … m/s，沒有一個使 T 落在 0.4 ~ 0.5 s，所以題目必須指明方向。</div>'; el('tbl').innerHTML = h; }
     }
     function dash() {
         const m = Lab.meter;
@@ -217,7 +217,7 @@
         show('ctlFree', m === 'free'); show('ctlEx14', m === 'ex14'); show('ctlEx13', m === 'ex13'); show('rowFree', m === 'free'); show('quizCard', m === 'quiz'); show('btnSnap', m === 'free'); show('btnClear', m === 'free'); show('btnNew', m === 'quiz');
         document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
         el('modeDesc').textContent = { free: '調整波長、週期、方向，拖動 P 點的位置。y–x 圖（上）是照片，y–t 圖（下）是 P 點的影片。', quiz: '題目只給「某一時刻的波形（y–x 圖）」與「P 點的振動（y–t 圖）」，請判斷傳播方向與波速。答對後可看驗證動畫。', ex14: '圖中實線為 t = 0 的波形、虛線為 t = 1 s 的波形，波向右行進。波可能走了不只 ¼ 個波長。', ex13: '甲、乙相距 1.5 cm，位移之和恆為零；甲點的 y–t 圖週期為 0.4 s。哪些波速可能？' }[m];
-        el('gTitle1').textContent = { free: '同一列波：y–x 與 y–t', quiz: '題目圖形', ex14: '範例 14：y–x 圖', ex13: '範例 13：y–t 圖與 y–x 圖' }[m];
+        el('gTitle1').textContent = { free: '同一列波：y–x 與 y–t', quiz: '題目圖形', ex14: '由 y–x 圖求波速', ex13: '由 y–t 圖求波速' }[m];
         el('legend').innerHTML = m === 'ex14' ? '<span style="--c:#35d6ff">t = 0 的波形（實線）</span><span style="--c:#ffcc00">t = 1 s 的波形（虛線）</span><span style="--c:#00e676">動畫中的波形</span>' : m === 'ex13' ? '<span style="--c:#35d6ff">甲點</span><span style="--c:#ff9f43">乙點</span><span style="--c:#ffffff">兩點位移之和</span>' : '<span style="--c:#35d6ff">y–x 波形</span><span style="--c:#ff4d6d">P 點／y–t 曲線</span><span style="--c:#4d8dff">質點速度（藍）</span><span style="--c:#00e676">波的傳播方向（綠）</span><span style="--c:#9aa8bd">快照</span>';
         table();
     }

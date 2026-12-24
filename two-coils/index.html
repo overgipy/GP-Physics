@@ -22,8 +22,8 @@
         <div class="card-title">操作模式</div>
         <div class="mode-bar">
             <button class="mode-btn active" data-mode="sw"><b>① 開關與滑動變阻器</b>閉合、打開、調電阻：看磁通量如何改變（章節練習）</button>
-            <button class="mode-btn" data-mode="curve"><b>② I₁–t 圖 → I₂–t 圖</b>範例 10：先判斷方向，再判斷量值變化</button>
-            <button class="mode-btn" data-mode="side"><b>③ 並排線圈（範例 7）</b>電流與位置，哪些做法能使右線圈得到順時針電流？</button>
+            <button class="mode-btn" data-mode="curve"><b>② I₁–t 圖 → I₂–t 圖</b>先判斷方向，再判斷量值變化</button>
+            <button class="mode-btn" data-mode="side"><b>③ 並排線圈</b>電流與位置，哪些做法能使右線圈得到順時針電流？</button>
         </div>
         <div class="mode-desc" id="modeDesc"></div>
         <div class="controls-grid">
@@ -32,7 +32,7 @@
             <div class="control-group" id="grpPol"><div class="control-label"><span>電池接法（電流方向）</span></div><select id="selPol"><option value="1">電流逆時針（由上往下看）</option><option value="-1">電流順時針（由上往下看）</option></select></div>
             <div class="control-group" id="grpTau"><div class="control-label"><span>時間常數 τ（電流變化的快慢）</span><b style="color:#c3d0e4"><span id="lblTau">0.40</span> s</b></div><input type="range" id="slTau" min="0.1" max="1" step="0.05" value="0.4"><div class="sub-note">電路中電感使電流不能瞬間改變：I₁ 以 τ 趨近穩定值</div></div>
             <div class="control-group" id="grpH"><div class="control-label"><span>兩線圈間距 h</span><b style="color:var(--flux)"><span id="lblH">3.0</span> cm</b></div><input type="range" id="slH" min="1" max="8" step="0.5" value="3"><div class="sub-note">越近，互感 M 越大，感應電流越大</div></div>
-            <div class="control-group" id="grpPre"><div class="control-label"><span>I₁–t 圖形</span></div><select id="selPre"><option value="ex10">範例 10 的曲線</option><option value="ramp">線性增加後固定</option><option value="sine">正弦電流（交流）</option><option value="const">固定電流</option></select></div>
+            <div class="control-group" id="grpPre"><div class="control-label"><span>I₁–t 圖形</span></div><select id="selPre"><option value="ex10">起伏變化的曲線</option><option value="ramp">線性增加後固定</option><option value="sine">正弦電流（交流）</option><option value="const">固定電流</option></select></div>
             <div class="control-group" id="grpOpt3"><div class="control-label"><span>左側線圈：電流</span></div><select id="selCur"><option value="const">固定電流</option><option value="inc">電流逐漸增加</option><option value="dec">電流逐漸減小</option><option value="zero">沒有電流</option></select></div>
             <div class="control-group" id="grpDir3"><div class="control-label"><span>左側線圈：電流方向（由上往下看）</span></div><select id="selDir3"><option value="-1">順時針</option><option value="1">逆時針</option></select></div>
             <div class="control-group" id="grpMov3"><div class="control-label"><span>左側線圈：位置</span></div><select id="selMov"><option value="0">不動</option><option value="-1">向左移動（遠離右線圈）</option><option value="1">向右移動（靠近右線圈）</option><option value="osc">左右來回擺動</option></select></div>
@@ -43,7 +43,7 @@
     </div>
 
     <div class="card" id="optCard" style="display:none">
-        <div class="card-title">範例 7：如何使右側線圈產生順時針的感應電流？（由上往下看，應選 2 項）</div>
+        <div class="card-title">並排線圈：如何使右側線圈產生順時針的感應電流？（由上往下看，應選 2 項）</div>
         <div class="opt-grid" id="optGrid"></div>
         <div class="btn-row"><button class="btn orange" id="btnJudge">逐項驗證：全部跑一次</button></div>
         <div class="fit-text" id="judgeText">先自己判斷，再逐項點選，看動畫與結果是否與你想的相同。</div>
@@ -74,7 +74,7 @@
                 <li>法拉第定律：<b>ε₂ = −dΛ₂/dt = −M·dI₁/dt</b>（線圈位置不動時）；感應電流 <b>I₂ = ε₂ ÷ R₂</b>。<b>I₂ 看的是 I₁ 的「變化率」（I₁–t 圖的斜率），不是 I₁ 的大小。</b></li>
                 <li>若線圈也移動，<b>ε₂ = −(M·dI₁/dt + I₁·dM/dt)</b>：M 隨距離改變，也會使磁通量改變。</li>
                 <li>方向（冷次三步）：① 磁通量增加或減少 → ② 感應磁場與原磁場「反向（增加時）」或「同向（減少時）」→ ③ 右手螺旋定則判斷 I₂。</li>
-                <li>範例 10 的答案：I₂ 為 0 發生在 <b>dI₁/dt = 0</b>，即 I₁–t 圖斜率為 0（極大值與極小值）的時刻。</li>
+                <li>模式②的答案：I₂ 為 0 發生在 <b>dI₁/dt = 0</b>，即 I₁–t 圖斜率為 0（極大值與極小值）的時刻。</li>
                 <li>並排（共平面）的兩個線圈：左線圈的磁場在右線圈處，方向與「線圈內部」<b>相反</b>（磁力線在外部折回），所以逆時針的左線圈使右線圈有向下的磁通量。</li>
             </ul>
             <p class="assume">理想化假設：兩線圈各 N₁ = 200 匝、N₂ = 100 匝、半徑 5.0 cm，二次線圈電阻 R₂ = 0.50 Ω；互感 M 以紐曼公式（M = μ₀/4π ∮∮ dl₁·dl₂/r）數值積分計算，不是示意數字。忽略二次線圈的自感（I₂ 的磁場對一次線圈的影響）；模式①中的 I₁ 以時間常數 τ 趨近穩定值，忽略斷開瞬間的火花；模式③中左線圈的電流由外部電源提供，不受右線圈影響。</p>
@@ -86,7 +86,7 @@
                 <li>調 R₁（滑動變阻器）：電阻變小，I₁ 增加，與閉合開關效果相同。</li>
                 <li>模式②：先看 I₁–t 圖，問學生：I₂ 何時為 0？何時最大？再請學生手繪 I₂–t，最後顯示解答。</li>
                 <li>強調：I₂–t 圖就是 −(I₁–t 圖的斜率)，與 I₁ 的大小無關。</li>
-                <li>模式③：逐項驗證範例 7 的選項，注意並排線圈的磁場方向在外部是反向的。</li>
+                <li>模式③：逐項驗證各個選項，注意並排線圈的磁場方向在外部是反向的。</li>
             </ol>
         </details>
         <details><summary>可以問學生的問題</summary>
@@ -95,7 +95,7 @@
                 <li>I₁–t 圖在極大值附近，I₂ 是多少？I₁ 通過 0 的時候呢？</li>
                 <li>斜率最大的位置，I₂ 的絕對值是不是最大？它的正負由什麼決定？</li>
                 <li>兩線圈靠得更近，I₂ 的大小與方向怎麼變？（大小變大，方向不變）</li>
-                <li>範例 7 為什麼左線圈「往右移」不一定使右線圈得到順時針？（要看左線圈的電流方向）</li>
+                <li>為什麼左線圈「往右移」不一定使右線圈得到順時針？（要看左線圈的電流方向）</li>
             </ul>
         </details>
         <details><summary>常見迷思</summary>

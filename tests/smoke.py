@@ -45,6 +45,14 @@ def check_page(ctx, page):
             fails.append(f"canvas「{c['id']}」沒有繪製內容（{c['painted']}）")
     if page and not any(c["vis"] for c in cvs):
         warns.append("頁面上沒有可見的 canvas")
+    if page == "diffraction":                      # 曾發生：畫布高度為小數時，波的下半部全黑
+        for w in (360, 375, 390, 393, 402, 412, 414, 430):
+            pg.set_viewport_size({"width": w, "height": 800}); pg.reload(); pg.wait_for_timeout(250)
+            up, dn = pg.evaluate("""() => { const c = document.querySelector('canvas'), x = c.getContext('2d'), h = c.height - 80;
+              const f = (a, b) => { const X = Math.floor(c.width * .6), d = x.getImageData(X, a, c.width - X, b - a).data; let s = 0; for (let i = 2; i < d.length; i += 4) s += d[i]; return s * 4 / d.length; };
+              const m = Math.floor(h / 2); return [f(4, m - 4), f(m + 4, h - 4)]; }""")
+            if abs(up - dn) > 5: fails.append(f"寬度 {w}：水波上下半部亮度不同（{up:.0f}／{dn:.0f}）")
+        pg.set_viewport_size({"width": 375, "height": 740}); pg.reload(); pg.wait_for_timeout(400)
     btns = pg.evaluate(BUTTONS_JS)
     n_click = 0
     for b in btns:

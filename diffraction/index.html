@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>水波繞射：高畫質版</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js"></script>
+    <title>水波繞射 - 李捷物理實驗室</title>
+    <script src="../shared/vendor/p5-1.4.0.min.js"></script>
     <link rel="stylesheet" href="../shared/lab.css">
     <link rel="stylesheet" href="../shared/touch.css">
     <style>
@@ -79,7 +79,7 @@
         function setup() {
             // 限制最大寬度，避免電腦版太大運算過慢
             canvasW = min(windowWidth - 20, 600);
-            canvasH = canvasW * 0.7; // 稍微加高比例
+            canvasH = Math.round(canvasW * 0.7);   // 一定要取整數：小數高度會讓下半部的鏡射寫不進陣列（手機上變黑） // 稍微加高比例
             
             let cnv = createCanvas(canvasW, canvasH + 80); // 畫布包含下方強度圖
             cnv.parent('canvas-container');
@@ -265,7 +265,7 @@
 
         function windowResized() {
             canvasW = min(windowWidth - 20, 600);
-            canvasH = canvasW * 0.7;
+            canvasH = Math.round(canvasW * 0.7);   // 一定要取整數：小數高度會讓下半部的鏡射寫不進陣列（手機上變黑）
             resizeCanvas(canvasW, canvasH + 80);
         }
     </script>

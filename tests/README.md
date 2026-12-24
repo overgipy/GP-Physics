@@ -32,14 +32,10 @@ python3 tests/snapshot.py compare /tmp/before /tmp/after
 並記錄每個元素的計算後樣式；`compare` 逐像素、逐樣式屬性比對並列出差異。
 （使用 p5.js 的四個單元動畫起始時間不完全可控，波形相位偶爾會差一格，重跑即可。）
 
-## CDN
+## 外部函式庫
 
-`diffraction`、`n-slit`、`photoelectric`、`refraction` 用 CDN 上的 p5.js，`elastic-collision` 用 Chart.js。
-測試環境連不到 CDN 時，把 `p5.js`、`chart.umd.js` 放進一個資料夾，再設定環境變數：
-
-```bash
-TEST_VENDOR_DIR=/path/to/vendor python3 tests/run_all.py
-```
+`diffraction`、`n-slit`、`photoelectric`、`refraction` 用 p5.js，`elastic-collision` 用 Chart.js，
+檔案都放在 `shared/vendor/`，不必連外部網站。
 
 ## 新增單元時
 

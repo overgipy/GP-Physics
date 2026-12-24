@@ -22,7 +22,7 @@
         <div class="card-title">操作模式</div>
         <div class="mode-bar">
             <button class="mode-btn active" data-mode="free"><b>① 自由探索</b>在畫面中點一下（或拖曳）放置聽者，看兩列聲波如何疊加</button>
-            <button class="mode-btn" data-mode="quiz"><b>② 五位聽者（講義第 8 題）</b>A～E 誰聽到的聲音最強、最弱？</button>
+            <button class="mode-btn" data-mode="quiz"><b>② 五位聽者</b>A～E 誰聽到的聲音最強、最弱？</button>
             <button class="mode-btn" data-mode="scan"><b>③ 沿直線掃描</b>走過一排座位，音量如何起伏？</button>
         </div>
         <div class="mode-desc" id="modeDesc"></div>
@@ -38,7 +38,7 @@
     </div>
 
     <div class="card" id="quizCard" style="display:none">
-        <div class="card-title">講義第 8 題（類似題）</div>
+        <div class="card-title">五位聽者：誰聽到的聲音最強、最弱？</div>
         <div class="fit-text">兩聲源（喇叭）以相同的方式發出同頻率、同強度的聲波，間距 d = 2λ。A～E 為 5 位聽者。請問下列敘述何者正確？（音量會隨距離衰減）</div>
         <div class="opt-grid" id="optGrid"></div>
         <div class="btn-row"><button class="btn orange" id="btnReveal">逐一驗證（算出各聽者的音量）</button></div>
@@ -78,7 +78,7 @@
                 <li>模式①：先把頻率調低（波長大、間距 d 小），畫面中只有一條腹線（正中央）；再調高頻率，腹線與節線條數增加。</li>
                 <li>在畫面上點一個聽者，看右下方的兩條聲壓曲線：同相疊加變大、反相疊加變小（甚至抵消）。</li>
                 <li>用「路徑差 = 幾個 λ」來判斷腹點、節點，並與畫面上的綠線、紫線對照。</li>
-                <li>模式②：講義第 8 題。先自己判斷再驗證：同在腹線上的 A 和 C 為什麼不一樣強？（距離不同）</li>
+                <li>模式②：五位聽者。先自己判斷再驗證：同在腹線上的 A 和 C 為什麼不一樣強？（距離不同）</li>
                 <li>模式③：沿直線走，音量忽大忽小（駐波般的亮暗條紋）。改變 d 與 f，條紋間距變化。</li>
                 <li>反相：兩個喇叭接線其中一個接反，中央線變成節線。</li>
             </ol>

@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>多孔狹縫干涉實驗</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js"></script>
+    <title>多狹縫干涉 - 李捷物理實驗室</title>
+    <script src="../shared/vendor/p5-1.4.0.min.js"></script>
     <link rel="stylesheet" href="../shared/lab.css">
     <link rel="stylesheet" href="../shared/touch.css">
     <style>
@@ -74,7 +74,7 @@
 
         function setup() {
             canvasW = min(windowWidth - 20, 600);
-            canvasH = canvasW * 0.75; // 稍微高一點以容納更多條紋
+            canvasH = Math.round(canvasW * 0.75); // 稍微高一點以容納更多條紋
             let cnv = createCanvas(canvasW, canvasH + 90);
             cnv.parent('canvas-container');
             pixelDensity(1); // 效能關鍵
@@ -94,7 +94,10 @@
             let lambda = float(sl_L.value());
             let w = float(sl_w.value());
             let time = frameCount * 0.2;
-            let k = TWO_PI / lambda;
+            // 手機畫面較矮：λ、d、w 用同一個比例縮小再畫，6 條縫都放得下；各量的比值不變，條紋角度也不變
+            let zoom = Math.min(1, (canvasH - 24) / (5 * 80 + 20));
+            let dPx = d * zoom, wPx = w * zoom;
+            let k = TWO_PI / (lambda * zoom);
 
             // UI 數值更新
             select('#val_N').html(N);
@@ -122,10 +125,10 @@
             
             // 預先計算每個狹縫的 Y 座標中心
             let slitCenters = [];
-            let totalHeight = (N - 1) * d;
+            let totalHeight = (N - 1) * dPx;
             let startY = (waveH / 2) - (totalHeight / 2);
             for(let i=0; i<N; i++) {
-                slitCenters.push(startY + i * d);
+                slitCenters.push(startY + i * dPx);
             }
 
             for (let y = 0; y < waveH; y++) {
@@ -175,13 +178,13 @@
             // 重畫擋板：上方、下方、以及縫與縫之間
             fill(40); 
             // 上邊界到第一個縫
-            rect(wallX-5, 0, 10, slitCenters[0] - w/2);
+            rect(wallX-5, 0, 10, slitCenters[0] - wPx/2);
             // 下邊界到最後一個縫
-            rect(wallX-5, slitCenters[N-1] + w/2, 10, waveH - (slitCenters[N-1] + w/2));
+            rect(wallX-5, slitCenters[N-1] + wPx/2, 10, waveH - (slitCenters[N-1] + wPx/2));
             // 縫與縫之間
             for(let i=0; i<N-1; i++) {
-                let y1 = slitCenters[i] + w/2;
-                let y2 = slitCenters[i+1] - w/2;
+                let y1 = slitCenters[i] + wPx/2;
+                let y2 = slitCenters[i+1] - wPx/2;
                 rect(wallX-5, y1, 10, y2-y1);
             }
 
@@ -243,7 +246,7 @@
 
         function windowResized() {
             canvasW = min(windowWidth - 20, 600);
-            canvasH = canvasW * 0.75;
+            canvasH = Math.round(canvasW * 0.75);
             resizeCanvas(canvasW, canvasH + 90);
         }
     </script>
