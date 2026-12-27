@@ -14,6 +14,9 @@
         header { background: var(--card); border-bottom: 1px solid #252e3d; padding: 22px 0 18px; text-align: center; }
         h1 { margin: 0; font-size: clamp(1.6rem, 6vw, 2.1rem); color: var(--cyan); letter-spacing: 1px; }
         header p { margin: 4px 0 0; color: var(--dim); }
+        .sites { display: flex; gap: 8px; max-width: 420px; margin: 14px auto 0; }
+        .sites a { flex: 1; min-height: 44px; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--cyan); text-decoration: none; background: var(--ctl); border: 2px solid var(--line); border-radius: 10px; }
+        .sites a:hover { border-color: var(--cyan); }
         .tools { position: sticky; top: 0; z-index: 10; background: rgba(10,12,16,.96); border-bottom: 1px solid #1d2636; padding: 12px 0; }
         #q { width: 100%; min-height: 46px; padding: 8px 14px; font: inherit; font-size: 1.05rem; color: var(--ink); background: var(--ctl); border: 2px solid var(--line); border-radius: 10px; }
         #q::placeholder { color: #8794a9; }
@@ -45,7 +48,7 @@
     </style>
 </head>
 <body>
-<header><div class="wrap"><h1>🧪 李捷物理實驗室</h1><p>高中物理互動模擬實驗</p></div></header>
+<header><div class="wrap"><h1>🧪 李捷物理實驗室</h1><p>高中物理互動模擬實驗</p><div class="sites"><a href="https://overgipy.github.io/">首頁</a><a href="https://overgipy.github.io/physics-quiz/">物理題庫</a></div></div></header>
 
 <div class="tools"><div class="wrap">
     <input type="search" id="q" placeholder="搜尋單元，例如：摩擦、折射、張力" aria-label="搜尋單元" autocomplete="off">
