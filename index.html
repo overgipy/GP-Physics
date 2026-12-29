@@ -48,7 +48,7 @@
     </style>
 </head>
 <body>
-<header><div class="wrap"><h1>🧪 李捷物理實驗室</h1><p>高中物理互動模擬實驗</p><div class="sites"><a href="https://overgipy.github.io/">首頁</a><a href="https://overgipy.github.io/physics-quiz/">物理題庫</a></div></div></header>
+<header><div class="wrap"><h1>🧪 李捷物理實驗室</h1><p>高中物理互動模擬實驗</p><div class="sites"><a href="https://overgipy.github.io/">首頁</a><a href="https://overgipy.github.io/physics-quiz/">物理題庫</a><a href="https://www.youtube.com/@overgipy" target="_blank" rel="noopener">▶ YouTube</a></div></div></header>
 
 <div class="tools"><div class="wrap">
     <input type="search" id="q" placeholder="搜尋單元，例如：摩擦、折射、張力" aria-label="搜尋單元" autocomplete="off">
@@ -66,7 +66,8 @@
     <div id="list"></div>
     <p id="none" role="status" hidden></p>
 </main>
-<footer>© 2027 李捷物理實驗室</footer>
+<footer>© <span id="yr">2026</span> 李捷物理實驗室</footer>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
 
 <script src="units.js"></script>
 <script>

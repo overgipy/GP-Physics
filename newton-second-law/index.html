@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>牛頓第二定律實驗：滑車與砝碼 - 李捷物理實驗室</title>
     <link rel="stylesheet" href="../shared/touch.css">
+    <script src="../shared/quiz-link.js" defer></script>
     <script src="../shared/mobile-text.js"></script>
     <style>
         :root {
@@ -90,6 +91,7 @@
         .eq .ok { color: var(--green); }
         /* 圖表 */
         .graphs { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
+        @media (min-width: 900px) { .graphs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
         .graph-box { background: #080a0f; border: 1px solid #1a202c; border-radius: 8px; padding: 4px; }
         /* 數據表 */
         .data-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
@@ -652,19 +654,22 @@
             const frictionless = pts.every(p => p.mu === 0);
             if (key === 'exp1') {
                 const Mtot = pts[0].M + pts[0].m, same = pts.every(p => Math.abs(p.M + p.m - Mtot) < 1e-6);
-                txt = `擬合直線（虛線）：a ＝ <b>${fit.slope.toFixed(3)}</b>·F ＋ <b>${fit.intercept.toFixed(3)}</b>。` +
+                txt = `擬合直線（虛線）：a ＝ <b>${fit.slope.toFixed(3)}</b>·F${icpt(fit.intercept)}。` +
                       (same && frictionless ? `理論：斜率 ＝ 1÷(M＋m) ＝ ${(1 / Mtot).toFixed(3)} kg⁻¹，截距 ＝ 0。` :
                        !same ? '注意：各筆的總質量 M＋m 不同，a 與 F 不會是一條直線（這就是「控制變因」的重要）。' :
                        '有摩擦時，直線不通過原點，截距為負（要先克服摩擦才會加速）。');
             } else {
                 const mm = pts[0].m, same = pts.every(p => p.m === mm);
-                txt = `擬合直線（虛線）：a ＝ <b>${fit.slope.toFixed(3)}</b>·[1/(M＋m)] ＋ <b>${fit.intercept.toFixed(3)}</b>。` +
+                txt = `擬合直線（虛線）：a ＝ <b>${fit.slope.toFixed(3)}</b>·[1/(M＋m)]${icpt(fit.intercept)}。` +
                       (same && frictionless ? `理論：斜率 ＝ mg ＝ ${(mm * G).toFixed(3)} N，截距 ＝ 0。` :
                        !same ? '注意：各筆的砝碼質量不同，拉力 F 沒有固定。' : '有摩擦時，a 與 1/(M＋m) 不再是通過原點的直線。');
             }
         }
         el('fitText').innerHTML = txt;
     }
+
+    // 截距文字：四捨五入後為 0 就省略，負的寫成減號（避免出現「＋ -0.000」）
+    function icpt(b) { return Math.abs(b) < 5e-4 ? '' : ` ${b < 0 ? '−' : '＋'} <b>${Math.abs(b).toFixed(3)}</b>`; }
 
     // 自動掃描：直接用公式算出 7 組（等於按 7 次「釋放→記錄」），方便課堂快速展示
     function autoScan() {
